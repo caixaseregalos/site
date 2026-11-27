@@ -1,48 +1,1025 @@
-
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Primeiro Site</title>
+
+    <meta name="description" content="Caixas & Regalos - Presentes personalizados com significado. Conheça nosso catálogo.">
+
+    <title>Caixas & Regalos | Presentes com significado</title>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --bg-cream: #FBF7F2;
+            --bg-card: #FFFFFF;
+            --brown-dark: #4A1C0D;
+            --gold-accent: #C58940;
+            --gold-light: #E5BA73;
+            --text-main: #3D2B1F;
+            --text-muted: #7A6659;
+            --whatsapp-green: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f4f8;
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* CABEÇALHO */
+
+        header {
             text-align: center;
-            padding: 50px;
+            padding: 3rem 1.5rem 2rem;
+            background: linear-gradient(
+                180deg,
+                #F5ECE1 0%,
+                var(--bg-cream) 100%
+            );
+            border-bottom: 1px solid rgba(197, 137, 64, 0.25);
+        }
+
+        .logo-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.2rem;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--gold-accent);
+            box-shadow: 0 8px 20px rgba(74, 28, 13, 0.12);
+            background-color: #fff;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         h1 {
-            color: #2563eb;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: var(--brown-dark);
+            font-weight: 700;
+            letter-spacing: 0.5px;
         }
 
-        p {
-            color: #333;
-            font-size: 18px;
+        .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            color: var(--gold-accent);
+            font-style: italic;
+            margin-top: 0.2rem;
         }
 
-        button {
-            background-color: #2563eb;
-            color: white;
-            border: none;
-            padding: 12px 25px;
-            border-radius: 8px;
+        .social-links {
+            margin-top: 1.2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-outline {
+            text-decoration: none;
+            color: var(--brown-dark);
+            border: 1px solid var(--gold-accent);
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--gold-accent);
+            color: #fff;
+        }
+
+        /* FILTROS */
+
+        .filter-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            padding: 2rem 1rem 1rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(74, 28, 13, 0.25);
+            color: var(--brown-dark);
+            padding: 0.6rem 1.3rem;
+            border-radius: 25px;
             cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--brown-dark);
+            color: #fff;
+            border-color: var(--brown-dark);
+        }
+
+        .filter-btn:focus-visible,
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid var(--gold-light);
+            outline-offset: 3px;
+        }
+
+        /* GALERIA */
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax(270px, 1fr)
+            );
+            gap: 1.8rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(197, 137, 64, 0.2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(74, 28, 13, 0.1);
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #f3ece4;
+            cursor: pointer;
+            border: 0;
+            padding: 0;
+            display: block;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .badge-cat {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(251, 247, 242, 0.92);
+            color: var(--brown-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            border: 1px solid rgba(197, 137, 64, 0.4);
+        }
+
+        .card-body {
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .product-code {
+            font-size: 0.75rem;
+            color: var(--gold-accent);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .product-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            color: var(--brown-dark);
+            margin: 0.2rem 0 0.5rem;
+            font-weight: 700;
+        }
+
+        .btn-whatsapp {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--brown-dark);
+            color: #fff;
+            text-decoration: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--gold-accent);
+        }
+
+        /* MENSAGEM SEM PRODUTOS */
+
+        .empty-message {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--text-muted);
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            inset: 0;
+            background: rgba(28, 14, 8, 0.88);
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90vw;
+            max-height: 85vh;
+            border-radius: 8px;
+            border: 2px solid var(--gold-accent);
+            object-fit: contain;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            color: #fff;
+            font-size: 2.5rem;
+            cursor: pointer;
+            background: transparent;
+            border: 0;
+            line-height: 1;
+        }
+
+        /* WHATSAPP FLUTUANTE */
+
+        .float-wa {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: var(--whatsapp-green);
+            color: #fff;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .float-wa:hover {
+            transform: scale(1.1);
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(197, 137, 64, 0.25);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            color: var(--brown-dark);
+            text-decoration: none;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(
+                    auto-fill,
+                    minmax(160px, 1fr)
+                );
+                gap: 1rem;
+            }
+
+            .card-body {
+                padding: 0.9rem;
+            }
+
+            .product-title {
+                font-size: 1.15rem;
+            }
+
+            .filter-btn {
+                font-size: 0.75rem;
+                padding: 0.55rem 0.9rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>Olá, mundo! 👋</h1>
+    <!-- CABEÇALHO -->
 
-    <p>Este é meu primeiro site publicado no GitHub.</p>
+    <header>
 
-    <button onclick="alert('Meu primeiro site está funcionando!')">
-        Clique aqui
-    </button>
+        <div class="logo-container">
+            <img
+                src="caixaeregalos_logo.jpeg"
+                alt="Logo Caixas & Regalos"
+            >
+        </div>
+
+        <h1>Caixas & Regalos</h1>
+
+        <p class="tagline">
+            Presentes com significado
+        </p>
+
+        <div class="social-links">
+
+            <a
+                href="https://www.instagram.com/caixaseregalos/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline"
+            >
+                @caixaseregalos
+            </a>
+
+            <a
+                href="https://wa.me/5551994820606"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline"
+            >
+                Falar no WhatsApp
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- FILTROS DE CATEGORIA -->
+
+    <nav class="filter-nav" id="filter-container" aria-label="Categorias de produtos">
+
+        <button class="filter-btn active" data-category="todos" aria-pressed="true">
+            Todos os Produtos
+        </button>
+
+        <button class="filter-btn" data-category="Caixas Personalizadas" aria-pressed="false">
+            Caixas Personalizadas
+        </button>
+
+        <button class="filter-btn" data-category="Copos & Garrafas" aria-pressed="false">
+            Copos & Garrafas
+        </button>
+
+        <button class="filter-btn" data-category="Kits Presente" aria-pressed="false">
+            Kits Presente
+        </button>
+
+        <button class="filter-btn" data-category="Corporativo" aria-pressed="false">
+            Corporativo
+        </button>
+
+    </nav>
+
+    <!-- GALERIA -->
+
+    <main class="container">
+
+        <div
+            class="gallery-grid"
+            id="gallery"
+            aria-live="polite"
+        ></div>
+
+    </main>
+
+    <!-- MODAL DE FOTOGRAFIA -->
+
+    <div
+        class="modal"
+        id="imageModal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Visualização ampliada do produto"
+    >
+
+        <button
+            class="close-modal"
+            id="closeModal"
+            aria-label="Fechar imagem"
+            type="button"
+        >
+            &times;
+        </button>
+
+        <img
+            src=""
+            alt="Imagem ampliada do produto"
+            class="modal-content"
+            id="modalImg"
+        >
+
+    </div>
+
+    <!-- WHATSAPP FLUTUANTE -->
+
+    <a
+        href="https://wa.me/5551994820606"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="float-wa"
+        aria-label="Conversar pelo WhatsApp"
+        title="Fale conosco pelo WhatsApp"
+    >
+        WA
+    </a>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <p>
+            © 2026 Caixas & Regalos — Presentes com significado.
+        </p>
+
+        <p>
+            Instagram:
+            <a href="https://www.instagram.com/caixaseregalos/" target="_blank" rel="noopener noreferrer">
+                @caixaseregalos
+            </a>
+            |
+            WhatsApp: (51) 99482-0606
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // =====================================================
+        // CONFIGURAÇÕES
+        // =====================================================
+
+        const WHATSAPP_NUMBER = "5551994820606";
+
+        const IMAGE_FOLDER = "imagens/";
+
+        // =====================================================
+        // PRODUTOS
+        // =====================================================
+
+        const categorias = [
+            "Copos & Garrafas",
+            "Corporativo",
+            "Caixas Personalizadas",
+        ];
+
+        const produtos = [
+
+                    {
+                        id: "P_0001",
+                        titulo: "Copos térmicos",
+                        categoria: "Copos & Garrafas"
+                    },
+                
+                    {
+                        id: "P_0002",
+                        titulo: "Canecas com colher",
+                        categoria: "Copos & Garrafas"
+                    },
+                
+                    {
+                        id: "P_0003",
+                        titulo: "Copos térmicos ",
+                        categoria: "Copos & Garrafas"
+                    },
+                
+                    {
+                        id: "P_0004",
+                        titulo: "Kit Corporativo Personalizado",
+                        categoria: "Copos & Garrafas"
+                    },
+                
+                    {
+                        id: "P_0005",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0006",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0007",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0008",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0009",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0010",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0011",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0012",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0013",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0014",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0015",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0016",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0017",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0018",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Corporativo"
+                    }
+                
+                    {
+                        id: "P_0019",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Corporativo"
+                    }
+                
+                    {
+                        id: "P_0020",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Corporativo"
+                    }
+                
+                    {
+                        id: "P_0021",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Caixas Personalizadas"
+                    }
+                
+                    {
+                        id: "P_0022",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Corporativo"
+                    }
+                
+                    {
+                        id: "P_0023",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Corporativo"
+                    }
+                
+                    {
+                        id: "P_0024",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Corporativo"
+                    }
+                
+                    {
+                        id: "P_0025",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Corporativo"
+                    }
+                
+                    {
+                        id: "P_0026",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Corporativo"
+                    }
+                
+                    {
+                        id: "P_0027",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Caixas Personalizadas"
+                    }
+                
+                    {
+                        id: "P_0028",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Corporativo"
+                    }
+                
+                    {
+                        id: "P_0029",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Corporativo"
+                    }
+                
+                    {
+                        id: "P_0030",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0031",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Corporativo"
+                    }
+                
+                    {
+                        id: "P_0032",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0033",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0034",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0035",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0036",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                
+                    {
+                        id: "P_0037",
+                        titulo: "Caixa Presente Especial",
+                        categoria: "Copos & Garrafas"
+                    }
+                                
+                ];
+            };
+
+        });
+
+        // =====================================================
+        // ELEMENTOS DA PÁGINA
+        // =====================================================
+
+        const galleryEl = document.getElementById("gallery");
+
+        const filterBtns = document.querySelectorAll(".filter-btn");
+
+        const modal = document.getElementById("imageModal");
+
+        const modalImg = document.getElementById("modalImg");
+
+        const closeModal = document.getElementById("closeModal");
+
+        let lastFocusedElement = null;
+
+        // =====================================================
+        // CRIAÇÃO DA GALERIA
+        // =====================================================
+
+        function renderGallery(category = "todos") {
+
+            galleryEl.innerHTML = "";
+
+            const filtered = category === "todos"
+                ? produtos
+                : produtos.filter(item => item.categoria === category);
+
+            if (filtered.length === 0) {
+
+                const message = document.createElement("p");
+
+                message.className = "empty-message";
+
+                message.textContent = "Nenhum produto encontrado nesta categoria.";
+
+                galleryEl.appendChild(message);
+
+                return;
+            }
+
+            filtered.forEach(item => {
+
+                const imgPath = `${IMAGE_FOLDER}${item.id}.jpeg`;
+
+                const waText = encodeURIComponent(
+                    `Olá! Gostei do item ${item.titulo} (Ref: ${item.id}) do portfólio Caixas & Regalos e gostaria de mais informações.`
+                );
+
+                const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+
+                // CARTÃO
+
+                const card = document.createElement("article");
+
+                card.className = "product-card";
+
+                // ÁREA DA IMAGEM
+
+                const imageWrapper = document.createElement("button");
+
+                imageWrapper.type = "button";
+
+                imageWrapper.className = "image-wrapper";
+
+                imageWrapper.setAttribute(
+                    "aria-label",
+                    `Ampliar foto de ${item.titulo}`
+                );
+
+                // FOTO
+
+                const img = document.createElement("img");
+
+                img.src = imgPath;
+
+                img.alt = item.titulo;
+
+                img.loading = "lazy";
+
+                img.onerror = function() {
+                    this.style.visibility = "hidden";
+                    console.warn("Imagem não encontrada:", imgPath);
+                };
+
+                // CATEGORIA
+
+                const badge = document.createElement("span");
+
+                badge.className = "badge-cat";
+
+                badge.textContent = item.categoria;
+
+                imageWrapper.appendChild(img);
+
+                imageWrapper.appendChild(badge);
+
+                imageWrapper.addEventListener("click", () => {
+                    openModal(imgPath, item.titulo);
+                });
+
+                // CORPO DO CARTÃO
+
+                const cardBody = document.createElement("div");
+
+                cardBody.className = "card-body";
+
+                const info = document.createElement("div");
+
+                const code = document.createElement("span");
+
+                code.className = "product-code";
+
+                code.textContent = `REF: ${item.id}`;
+
+                const title = document.createElement("h2");
+
+                title.className = "product-title";
+
+                title.textContent = item.titulo;
+
+                info.appendChild(code);
+
+                info.appendChild(title);
+
+                // BOTÃO WHATSAPP
+
+                const waButton = document.createElement("a");
+
+                waButton.href = waLink;
+
+                waButton.target = "_blank";
+
+                waButton.rel = "noopener noreferrer";
+
+                waButton.className = "btn-whatsapp";
+
+                waButton.textContent = "Encomendar via WhatsApp";
+
+                // MONTAGEM
+
+                cardBody.appendChild(info);
+
+                cardBody.appendChild(waButton);
+
+                card.appendChild(imageWrapper);
+
+                card.appendChild(cardBody);
+
+                galleryEl.appendChild(card);
+
+            });
+
+        }
+
+        // =====================================================
+        // FILTROS DE CATEGORIA
+        // =====================================================
+
+        filterBtns.forEach(btn => {
+
+            btn.addEventListener("click", () => {
+
+                filterBtns.forEach(b => {
+
+                    b.classList.remove("active");
+
+                    b.setAttribute("aria-pressed", "false");
+
+                });
+
+                btn.classList.add("active");
+
+                btn.setAttribute("aria-pressed", "true");
+
+                renderGallery(btn.dataset.category);
+
+            });
+
+        });
+
+        // =====================================================
+        // MODAL DE IMAGENS
+        // =====================================================
+
+        function openModal(src, description) {
+
+            lastFocusedElement = document.activeElement;
+
+            modalImg.src = src;
+
+            modalImg.alt = description;
+
+            modal.classList.add("open");
+
+            closeModal.focus();
+
+        }
+
+        function closeImageModal() {
+
+            modal.classList.remove("open");
+
+            modalImg.src = "";
+
+            if (lastFocusedElement) {
+                lastFocusedElement.focus();
+            }
+
+        }
+
+        closeModal.addEventListener("click", closeImageModal);
+
+        // Fechar clicando fora da imagem
+
+        modal.addEventListener("click", (event) => {
+
+            if (event.target === modal) {
+                closeImageModal();
+            }
+
+        });
+
+        // Fechar pressionando ESC
+
+        document.addEventListener("keydown", (event) => {
+
+            if (event.key === "Escape" && modal.classList.contains("open")) {
+                closeImageModal();
+            }
+
+        });
+
+        // =====================================================
+        // INICIALIZAÇÃO
+        // =====================================================
+
+        renderGallery();
+
+    </script>
 
 </body>
 </html>
