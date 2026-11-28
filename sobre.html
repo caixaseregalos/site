@@ -1,95 +1,521 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Conheça a Caixas & Regalos. Presentes personalizados com significado, cuidado e beleza em cada detalhe.">
+
     <title>Sobre a Marca | Caixas & Regalos</title>
-    <link rel="stylesheet" href="estilo.css">
+
+    <!-- FONTES -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
     <style>
+
+        :root {
+            --bg-cream: #FBF7F2;
+            --bg-card: #FFFFFF;
+            --brown-dark: #4A1C0D;
+            --gold-accent: #C58940;
+            --gold-light: #E5BA73;
+            --text-main: #3D2B1F;
+            --text-muted: #7A6659;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+        }
+
+        /* BARRA SUPERIOR */
+
+        .top-bar {
+            background-color: var(--brown-dark);
+            min-height: 38px;
+            padding: 0.45rem 2rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .instagram-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .instagram-top:hover {
+            color: var(--gold-light);
+        }
+
+        .instagram-top svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+        }
+
+        /* CABEÇALHO */
+
+        header {
+            background-color: var(--bg-cream);
+            text-align: center;
+            padding: 1rem 1rem 20px;
+            border-bottom: 1px solid rgba(197, 137, 64, 0.25);
+        }
+
+        .logo-container {
+            width: 280px;
+            max-width: 85%;
+            margin: 0 auto;
+        }
+
+        .logo-container img {
+            width: 100%;
+            max-height: 190px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* MENU */
+
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.8rem;
+            margin-top: 1.3rem;
+        }
+
+        .main-nav a {
+            color: var(--brown-dark);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            padding: 0.4rem 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.ativo {
+            color: var(--gold-accent);
+            border-bottom-color: var(--gold-accent);
+        }
+
+        /* FAIXA DA PÁGINA */
+
+        .page-heading {
+            background: #F5ECE1;
+            border-bottom: 1px solid rgba(197, 137, 64, 0.25);
+            text-align: center;
+            padding: 1.2rem 1rem;
+        }
+
+        .page-heading span {
+            color: var(--brown-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* CONTEÚDO */
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+        }
+
+        .page-title {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: var(--brown-dark);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .gold-divider {
+            width: 65px;
+            height: 2px;
+            background: var(--gold-accent);
+            margin: 0 auto 3rem;
+        }
+
+        /* GRID SOBRE */
+
         .grid-sobre {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 40px;
+            gap: 55px;
             align-items: center;
         }
+
+        /* TEXTOS */
+
         .bloco-texto h2 {
             font-family: 'Cormorant Garamond', serif;
-            color: var(--marrom-escuro);
-            font-size: 1.6rem;
-            margin-bottom: 10px;
-        }
-        .bloco-texto p {
-            margin-bottom: 25px;
-            font-size: 0.95rem;
-        }
-        .caixa-destaque {
-            border: 1px solid var(--dourado);
-            padding: 25px;
-            text-align: center;
-            border-radius: 6px;
-            background-color: rgba(255, 255, 255, 0.4);
-        }
-        .caixa-destaque .coracao {
-            color: var(--dourado);
+            color: var(--brown-dark);
             font-size: 1.8rem;
-            margin-bottom: 10px;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            line-height: 1.3;
         }
+
+        .bloco-texto p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.9;
+        }
+
+        /* CAIXA DE DESTAQUE */
+
+        .caixa-destaque {
+            border: 1px solid rgba(197, 137, 64, 0.6);
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.55);
+            margin-top: 1rem;
+        }
+
+        .caixa-destaque .coracao {
+            color: var(--gold-accent);
+            font-size: 1.8rem;
+            margin-bottom: 0.6rem;
+        }
+
         .caixa-destaque p {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.4rem;
-            color: var(--marrom-escuro);
+            font-size: 1.55rem;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--brown-dark);
             margin: 0;
+            line-height: 1.4;
         }
+
+        /* FOTOGRAFIA */
+
+        .foto-sobre {
+            position: relative;
+        }
+
         .foto-sobre img {
             width: 100%;
-            border-radius: 8px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: block;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid rgba(197, 137, 64, 0.3);
+            box-shadow: 0 8px 25px rgba(74, 28, 13, 0.10);
         }
+
+        /* WHATSAPP */
+
+        .float-wa {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #55BD68;
+            color: white;
+            padding: 0.9rem 1.4rem;
+            border-radius: 35px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: transform 0.3s ease;
+        }
+
+        .float-wa:hover {
+            transform: scale(1.05);
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(197, 137, 64, 0.25);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* RESPONSIVIDADE */
+
         @media (max-width: 768px) {
-            .grid-sobre { grid-template-columns: 1fr; }
+
+            .top-bar {
+                padding: 0.4rem 1rem;
+            }
+
+            .logo-container {
+                width: 240px;
+            }
+
+            .main-nav {
+                gap: 0.5rem 1rem;
+                margin-top: 1rem;
+            }
+
+            .main-nav a {
+                font-size: 0.7rem;
+            }
+
+            .container {
+                padding: 2.5rem 1.2rem;
+            }
+
+            .page-title {
+                font-size: 2.3rem;
+            }
+
+            .gold-divider {
+                margin-bottom: 2rem;
+            }
+
+            .grid-sobre {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .foto-sobre {
+                order: -1;
+            }
+
+            .foto-sobre img {
+                aspect-ratio: 4 / 3;
+            }
+
+            .bloco-texto h2 {
+                font-size: 1.6rem;
+            }
+
+            .caixa-destaque {
+                padding: 1.5rem;
+            }
+
+            .float-wa {
+                width: 58px;
+                height: 58px;
+                padding: 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 0;
+            }
+
+            .float-wa::after {
+                content: "✆";
+                font-size: 1.7rem;
+            }
+
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+        }
+
     </style>
+
 </head>
+
 <body>
+
+    <!-- BARRA SUPERIOR -->
+
+    <div class="top-bar">
+
+        <a
+            href="https://www.instagram.com/caixaseregalos/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="instagram-top"
+            aria-label="Visitar Instagram Caixas & Regalos"
+        >
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+            </svg>
+
+            @caixaseregalos
+
+        </a>
+
+    </div>
+
+    <!-- CABEÇALHO -->
+
     <header>
-        <img src="http://caixaseregalos.com.br" alt="Caixas & Regalos" class="logo">
-        <nav>
-            <ul>
-                <li><a href="index.html">Catálogo</a></li>
-                <li><a href="sobre.html" class="ativo">Sobre a Marca</a></li>
-                <li><a href="colecoes.html">Coleções</a></li>
-                <li><a href="caixas-especiais.html">Caixas Especiais</a></li>
-                <li><a href="como-personalizamos.html">Como Personalizamos</a></li>
-            </ul>
+
+        <div class="logo-container">
+
+            <a href="index.html">
+
+                <img
+                    src="caixaseregalos_logo.png"
+                    alt="Caixas & Regalos - Presentes com significado"
+                >
+
+            </a>
+
+        </div>
+
+        <!-- MENU DE NAVEGAÇÃO -->
+
+        <nav class="main-nav" aria-label="Menu principal">
+
+            <a href="index.html">Catálogo</a>
+
+            <a href="sobre.html" class="ativo" aria-current="page">
+                Sobre a Marca
+            </a>
+
+            <a href="colecoes.html">Coleções</a>
+
+            <a href="caixas-especiais.html">Caixas Especiais</a>
+
+            <a href="como-personalizamos.html">
+                Como Personalizamos
+            </a>
+
         </nav>
+
     </header>
 
+    <!-- IDENTIFICAÇÃO DA PÁGINA -->
+
+    <div class="page-heading">
+
+        <span>CONHEÇA NOSSA ESSÊNCIA</span>
+
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
     <main class="container">
-        <h1 class="titulo-pagina">Sobre a Marca</h1>
-        <div class="divisor-dourado"></div>
 
-        <div class="grid-sobre">
+        <h1 class="page-title">
+            Sobre a Marca
+        </h1>
+
+        <div class="gold-divider"></div>
+
+        <section class="grid-sobre">
+
+            <!-- TEXTO -->
+
             <div class="bloco-texto">
-                <h2>Presentes que contam histórias.</h2>
-                <p>A Caixas & Regalos nasceu do desejo de transformar gestos em memórias por meio de presentes personalizados, cheios de intenção e beleza.</p>
 
-                <h2>Cuidado em cada detalhe.</h2>
-                <p>Cada criação é feita com dedicação, materiais selecionados e um olhar atento aos acabamentos. Valorizamos o feito à mão, o tempo dedicado e o encanto que só o artesanal carrega.</p>
+                <h2>
+                    Presentes que contam histórias.
+                </h2>
+
+                <p>
+                    A Caixas & Regalos nasceu do desejo de transformar
+                    gestos em memórias por meio de presentes personalizados,
+                    cheios de intenção e beleza.
+                </p>
+
+                <h2>
+                    Cuidado em cada detalhe.
+                </h2>
+
+                <p>
+                    Cada criação é feita com dedicação, materiais
+                    selecionados e um olhar atento aos acabamentos.
+                    Valorizamos o feito à mão, o tempo dedicado e o
+                    encanto que só o artesanal carrega.
+                </p>
+
+                <!-- DESTAQUE -->
 
                 <div class="caixa-destaque">
-                    <div class="coracao">♥</div>
-                    <p>Mais do que presentes, criamos experiências que ficam.</p>
+
+                    <div class="coracao" aria-hidden="true">♥</div>
+
+                    <p>
+                        Mais do que presentes, criamos experiências
+                        que ficam.
+                    </p>
+
                 </div>
+
             </div>
+
+            <!-- FOTOGRAFIA -->
 
             <div class="foto-sobre">
-                <img src="imagens/caixa-sobre.jpeg" alt="Caixa presente com laço dourado">
+
+                <img
+                    src="imagens/caixa-sobre.jpeg"
+                    alt="Caixa presente com laço dourado"
+                    loading="lazy"
+                >
+
             </div>
-        </div>
+
+        </section>
+
     </main>
 
+    <!-- WHATSAPP -->
+
+    <a
+        href="https://wa.me/5551994820606"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="float-wa"
+        aria-label="Fale conosco pelo WhatsApp"
+        title="Fale conosco pelo WhatsApp"
+    >
+        Fale Conosco
+    </a>
+
+    <!-- RODAPÉ -->
+
     <footer>
-        <p>© 2026 Caixas & Regalos — Presentes com significado.</p>
+
+        <p>
+            © 2026 Caixas & Regalos — Presentes com significado.
+        </p>
+
     </footer>
+
 </body>
+
 </html>
