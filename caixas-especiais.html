@@ -1,1 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caixas Especiais | Caixas & Regalos</title>
+    <link rel="stylesheet" href="estilo.css">
+    <style>
+        .kit-destaque {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+        .kit-destaque img, .kit-item img {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+        .kit-titulo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.7rem;
+            color: var(--marrom-escuro);
+            margin-bottom: 10px;
+        }
+        .grid-kits {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .grid-kits { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="http://caixaseregalos.com.br" alt="Caixas & Regalos" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Catálogo</a></li>
+                <li><a href="sobre.html">Sobre a Marca</a></li>
+                <li><a href="colecoes.html">Coleções</a></li>
+                <li><a href="caixas-especiais.html" class="ativo">Caixas Especiais</a></li>
+                <li><a href="como-personalizamos.html">Como Personalizamos</a></li>
+            </ul>
+        </nav>
+    </header>
 
+    <main class="container">
+        <h1 class="titulo-pagina">Caixas que encantam, presentes que marcam.</h1>
+        <div class="divisor-dourado"></div>
+
+        <div class="kit-destaque">
+            <img src="imagens/kit-15-anos.jpeg" alt="Memórias de 15 Anos">
+            <h2 class="kit-titulo">✦ Memórias de 15 Anos ✦</h2>
+            <p>Um presente personalizado para celebrar uma nova etapa, eternizar memórias e transformar sentimentos em lembranças especiais.</p>
+        </div>
+
+        <div class="grid-kits">
+            <div class="kit-item">
+                <img src="imagens/kit-floral.jpeg" alt="Kit Essência Floral">
+                <h2 class="kit-titulo">✦ Kit Essência Floral ✦</h2>
+                <p>Uma combinação de delicadeza, elegância e personalidade, pensada para transformar pequenos detalhes em grandes demonstrações de carinho.</p>
+            </div>
+
+            <div class="kit-item">
+                <img src="imagens/kit-executiva.jpeg" alt="Kit Essência Executiva">
+                <h2 class="kit-titulo">✦ Kit Essência Executiva ✦</h2>
+                <p>Uma combinação de elegância, funcionalidade e sofisticação, ideal para reconhecer conquistas, valorizar profissionais e fortalecer conexões.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Caixas & Regalos — Presentes com significado.</p>
+    </footer>
+</body>
