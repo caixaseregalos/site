@@ -1,110 +1,653 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Descubra como personalizamos seu presente na Caixas & Regalos. Um processo especial, feito com cuidado em cada detalhe.">
+
     <title>Como Personalizamos | Caixas & Regalos</title>
-    <link rel="stylesheet" href="estilo.css">
+
+    <!-- FONTES -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
     <style>
+
+        :root {
+            --bg-cream: #FBF7F2;
+            --bg-card: #FFFFFF;
+            --brown-dark: #4A1C0D;
+            --gold-accent: #C58940;
+            --gold-light: #E5BA73;
+            --text-main: #3D2B1F;
+            --text-muted: #7A6659;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.7;
+        }
+
+        /* BARRA SUPERIOR */
+
+        .top-bar {
+            background-color: var(--brown-dark);
+            min-height: 38px;
+            padding: 0.45rem 2rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .instagram-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .instagram-top:hover {
+            color: var(--gold-light);
+        }
+
+        .instagram-top svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+        }
+
+        /* CABEÇALHO */
+
+        header {
+            background-color: var(--bg-cream);
+            text-align: center;
+            padding: 1rem 1rem 20px;
+            border-bottom: 1px solid rgba(197, 137, 64, 0.25);
+        }
+
+        .logo-container {
+            width: 280px;
+            max-width: 85%;
+            margin: 0 auto;
+        }
+
+        .logo-container img {
+            width: 100%;
+            max-height: 190px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* MENU */
+
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.8rem;
+            margin-top: 1.3rem;
+        }
+
+        .main-nav a {
+            color: var(--brown-dark);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            padding: 0.4rem 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.ativo {
+            color: var(--gold-accent);
+            border-bottom-color: var(--gold-accent);
+        }
+
+        /* FAIXA DA PÁGINA */
+
+        .page-heading {
+            background: #F5ECE1;
+            border-bottom: 1px solid rgba(197, 137, 64, 0.25);
+            text-align: center;
+            padding: 1.2rem 1rem;
+        }
+
+        .page-heading span {
+            color: var(--brown-dark);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* CONTEÚDO */
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+        }
+
+        .page-title {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: var(--brown-dark);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .gold-divider {
+            width: 65px;
+            height: 2px;
+            background: var(--gold-accent);
+            margin: 1.3rem auto 3rem;
+        }
+
+        /* ETAPAS */
+
+        .etapas {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
         .etapa-linha {
             display: flex;
             align-items: center;
-            gap: 35px;
-            margin-bottom: 40px;
+            gap: 40px;
+            background: var(--bg-card);
+            border: 1px solid rgba(197, 137, 64, 0.25);
+            border-radius: 12px;
+            padding: 25px 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.035);
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
         }
+
+        .etapa-linha:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(74, 28, 13, 0.08);
+        }
+
+        /* FOTOGRAFIAS */
+
+        .etapa-foto {
+            flex: 0 0 190px;
+        }
+
         .etapa-foto img {
-            width: 160px;
-            height: 160px;
+            width: 190px;
+            height: 190px;
+            display: block;
             object-fit: cover;
-            border-radius: 50%;
-            border: 3px solid var(--card-bege);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-radius: 10px;
+            border: 1px solid rgba(197, 137, 64, 0.3);
+            box-shadow: 0 5px 15px rgba(74, 28, 13, 0.08);
         }
+
+        /* TEXTOS */
+
         .etapa-conteudo {
             flex: 1;
-            border: 1px solid var(--dourado);
-            border-radius: 8px;
-            padding: 25px;
-            position: relative;
-            background-color: rgba(255, 255, 255, 0.35);
+            padding: 10px 0;
         }
+
         .badge-etapa {
-            background-color: var(--card-bege);
-            border: 1px solid var(--dourado);
-            color: var(--marrom-escuro);
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 700;
-            font-size: 1.2rem;
-            padding: 4px 16px;
-            border-radius: 4px;
             display: inline-block;
-            margin-bottom: 12px;
-        }
-        .etapa-conteudo h3 {
-            color: var(--marrom-escuro);
-            font-size: 1.1rem;
+            color: var(--gold-accent);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 2px;
             margin-bottom: 8px;
         }
-        @media (max-width: 650px) {
-            .etapa-linha { flex-direction: column; text-align: center; }
+
+        .etapa-conteudo h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            line-height: 1.2;
+            color: var(--brown-dark);
+            font-weight: 700;
+            margin-bottom: 12px;
         }
+
+        .etapa-conteudo p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.9;
+            max-width: 620px;
+        }
+
+        /* DESTAQUE FINAL */
+
+        .mensagem-final {
+            margin-top: 45px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid rgba(197, 137, 64, 0.6);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.55);
+        }
+
+        .mensagem-final .coracao {
+            color: var(--gold-accent);
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .mensagem-final p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--brown-dark);
+            line-height: 1.4;
+        }
+
+        /* WHATSAPP */
+
+        .float-wa {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #55BD68;
+            color: white;
+            padding: 0.9rem 1.4rem;
+            border-radius: 35px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 999;
+            transition: transform 0.3s ease;
+        }
+
+        .float-wa:hover {
+            transform: scale(1.05);
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(197, 137, 64, 0.25);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 768px) {
+
+            .top-bar {
+                padding: 0.4rem 1rem;
+            }
+
+            .logo-container {
+                width: 240px;
+            }
+
+            .main-nav {
+                gap: 0.5rem 1rem;
+                margin-top: 1rem;
+            }
+
+            .main-nav a {
+                font-size: 0.7rem;
+            }
+
+            .container {
+                padding: 2.5rem 1rem;
+            }
+
+            .page-title {
+                font-size: 2.3rem;
+            }
+
+            .page-subtitle {
+                font-size: 0.82rem;
+            }
+
+            .gold-divider {
+                margin-bottom: 2rem;
+            }
+
+            .etapas {
+                gap: 22px;
+            }
+
+            .etapa-linha {
+                flex-direction: column;
+                text-align: center;
+                gap: 18px;
+                padding: 22px 18px;
+            }
+
+            .etapa-foto {
+                flex: none;
+            }
+
+            .etapa-foto img {
+                width: 180px;
+                height: 180px;
+            }
+
+            .etapa-conteudo {
+                padding: 0;
+            }
+
+            .etapa-conteudo h2 {
+                font-size: 1.8rem;
+            }
+
+            .etapa-conteudo p {
+                font-size: 0.85rem;
+            }
+
+            .mensagem-final {
+                padding: 1.5rem;
+                margin-top: 30px;
+            }
+
+            .mensagem-final p {
+                font-size: 1.35rem;
+            }
+
+            .float-wa {
+                width: 58px;
+                height: 58px;
+                padding: 0;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 0;
+            }
+
+            .float-wa::after {
+                content: "✆";
+                font-size: 1.7rem;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
     </style>
+
 </head>
+
 <body>
+
+    <!-- BARRA SUPERIOR -->
+
+    <div class="top-bar">
+
+        <a
+            href="https://www.instagram.com/caixaseregalos/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="instagram-top"
+            aria-label="Visitar Instagram Caixas & Regalos"
+        >
+
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+            </svg>
+
+            @caixaseregalos
+
+        </a>
+
+    </div>
+
+    <!-- CABEÇALHO -->
+
     <header>
-        <img src="http://caixaseregalos.com.br" alt="Caixas & Regalos" class="logo">
-        <nav>
-            <ul>
-                <li><a href="index.html">Catálogo</a></li>
-                <li><a href="sobre.html">Sobre a Marca</a></li>
-                <li><a href="colecoes.html">Coleções</a></li>
-                <li><a href="caixas-especiais.html">Caixas Especiais</a></li>
-                <li><a href="como-personalizamos.html" class="ativo">Como Personalizamos</a></li>
-            </ul>
+
+        <div class="logo-container">
+
+            <a href="index.html">
+
+                <img
+                    src="caixaseregalos_logo.png"
+                    alt="Caixas & Regalos - Presentes com significado"
+                >
+
+            </a>
+
+        </div>
+
+        <!-- MENU -->
+
+        <nav class="main-nav" aria-label="Menu principal">
+
+            <a href="index.html">Catálogo</a>
+
+            <a href="sobre.html">Sobre a Marca</a>
+
+            <a href="colecoes.html">Coleções</a>
+
+            <a href="caixas-especiais.html">Caixas Especiais</a>
+
+            <a
+                href="como-personalizamos.html"
+                class="ativo"
+                aria-current="page"
+            >
+                Como Personalizamos
+            </a>
+
         </nav>
+
     </header>
 
+    <!-- IDENTIFICAÇÃO DA PÁGINA -->
+
+    <div class="page-heading">
+
+        <span>NOSSO PROCESSO DE PERSONALIZAÇÃO</span>
+
+    </div>
+
+    <!-- CONTEÚDO -->
+
     <main class="container">
-        <h1 class="titulo-pagina">Como personalizamos seu presente</h1>
-        <div class="divisor-dourado"></div>
-        <p class="subtitulo-pagina">Um processo simples e acolhedor, pensado para transformar ideias em detalhes que tornam cada presente único.</p>
 
-        <div class="etapa-linha">
-            <div class="etapa-foto">
-                <img src="imagens/etapa-01.jpeg" alt="Compartilhe sua ideia">
-            </div>
-            <div class="etapa-conteudo">
-                <span class="badge-etapa">Etapa 01</span>
-                <h3>Compartilhe sua ideia</h3>
-                <p>Conte-nos sobre a ocasião, quem será presenteado e suas preferências. Juntos, vamos definir os detalhes do presente.</p>
-            </div>
+        <h1 class="page-title">
+            Como Personalizamos
+        </h1>
+
+        <p class="page-subtitle">
+            Um processo simples e acolhedor, pensado para
+            transformar suas ideias em detalhes que tornam
+            cada presente único e especial.
+        </p>
+
+        <div class="gold-divider"></div>
+
+        <section class="etapas" aria-label="Etapas da personalização">
+
+            <!-- ETAPA 01 -->
+
+            <article class="etapa-linha">
+
+                <div class="etapa-foto">
+
+                    <img
+                        src="imagens/etapa-01.jpeg"
+                        alt="Compartilhe sua ideia para personalizar o presente"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="etapa-conteudo">
+
+                    <span class="badge-etapa">
+                        ETAPA 01
+                    </span>
+
+                    <h2>Compartilhe sua ideia</h2>
+
+                    <p>
+                        Conte-nos sobre a ocasião, quem será
+                        presenteado e suas preferências.
+                        Juntos, vamos definir os detalhes
+                        para criar um presente cheio de significado.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- ETAPA 02 -->
+
+            <article class="etapa-linha">
+
+                <div class="etapa-foto">
+
+                    <img
+                        src="imagens/etapa-02.jpeg"
+                        alt="Criação e escolha dos detalhes personalizados"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="etapa-conteudo">
+
+                    <span class="badge-etapa">
+                        ETAPA 02
+                    </span>
+
+                    <h2>Criamos para você</h2>
+
+                    <p>
+                        Selecionamos os produtos, as cores
+                        e os elementos personalizados.
+                        Após sua aprovação, iniciamos a produção
+                        com carinho, cuidado e dedicação.
+                    </p>
+
+                </div>
+
+            </article>
+
+            <!-- ETAPA 03 -->
+
+            <article class="etapa-linha">
+
+                <div class="etapa-foto">
+
+                    <img
+                        src="imagens/etapa-03.jpeg"
+                        alt="Presente personalizado pronto para encantar"
+                        loading="lazy"
+                    >
+
+                </div>
+
+                <div class="etapa-conteudo">
+
+                    <span class="badge-etapa">
+                        ETAPA 03
+                    </span>
+
+                    <h2>Pronto para encantar</h2>
+
+                    <p>
+                        Finalizamos cada detalhe e preparamos
+                        uma embalagem especial, para que a
+                        experiência de presentear seja tão
+                        encantadora quanto o presente.
+                    </p>
+
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- MENSAGEM FINAL -->
+
+        <div class="mensagem-final">
+
+            <div class="coracao" aria-hidden="true">♥</div>
+
+            <p>
+                Cada detalhe é pensado para transformar
+                seu presente em uma lembrança especial.
+            </p>
+
         </div>
 
-        <div class="etapa-linha">
-            <div class="etapa-foto">
-                <img src="imagens/etapa-02.jpeg" alt="Criamos para você">
-            </div>
-            <div class="etapa-conteudo">
-                <span class="badge-etapa">Etapa 02</span>
-                <h3>Criamos para você</h3>
-                <p>Selecionamos os produtos, as cores e os elementos personalizados. Após sua aprovação, iniciamos a produção com carinho e dedicação.</p>
-            </div>
-        </div>
-
-        <div class="etapa-linha">
-            <div class="etapa-foto">
-                <img src="imagens/etapa-03.jpeg" alt="Pronto para encantar">
-            </div>
-            <div class="etapa-conteudo">
-                <span class="badge-etapa">Etapa 03</span>
-                <h3>Pronto para encantar</h3>
-                <p>Finalizamos cada detalhe e preparamos uma embalagem especial, para que a experiência de presentear seja inesquecível.</p>
-            </div>
-        </div>
     </main>
 
+    <!-- WHATSAPP -->
+
+    <a
+        href="https://wa.me/5551994820606"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="float-wa"
+        aria-label="Fale conosco pelo WhatsApp"
+        title="Fale conosco pelo WhatsApp"
+    >
+        Fale Conosco
+    </a>
+
+    <!-- RODAPÉ -->
+
     <footer>
-        <p>© 2026 Caixas & Regalos — Presentes com significado.</p>
+
+        <p>
+            © 2026 Caixas & Regalos — Presentes com significado.
+        </p>
+
     </footer>
+
 </body>
+
 </html>
