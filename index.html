@@ -42,73 +42,123 @@
         /* CABEÇALHO */
 
         header {
+            background-color: var(--bg-cream);
             text-align: center;
-            padding: 3rem 1.5rem 2rem;
-            background: linear-gradient(
-                180deg,
-                #F5ECE1 0%,
-                var(--bg-cream) 100%
-            );
+            padding: 1.5rem 1rem 2rem;
+            position: relative;
             border-bottom: 1px solid rgba(197, 137, 64, 0.25);
         }
-
-        .logo-container {
-            width: 150px;
-            height: 150px;
-            margin: 0 auto 1.2rem;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 3px solid var(--gold-accent);
-            box-shadow: 0 8px 20px rgba(74, 28, 13, 0.12);
-            background-color: #fff;
+        
+        /* BARRA SUPERIOR */
+        
+        .top-bar {
+            background-color: var(--brown-dark);
+            min-height: 38px;
+            padding: 0.45rem 2rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
         }
-
+        
+        .instagram-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            transition: color 0.3s ease;
+        }
+        
+        .instagram-top:hover {
+            color: var(--gold-light);
+        }
+        
+        .instagram-top svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+        }
+        
+        /* LOGO CENTRALIZADA */
+        
+        .logo-container {
+            width: 280px;
+            max-width: 85%;
+            height: auto;
+            margin: 1.5rem auto 0;
+            overflow: visible;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            background: transparent;
+        }
+        
         .logo-container img {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
+            height: auto;
+            max-height: 190px;
+            object-fit: contain;
+            display: block;
         }
-
-        h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.8rem;
+        
+        /* FAIXA DE APRESENTAÇÃO DA GALERIA */
+        
+        .collection-heading {
+            background: #F5ECE1;
+            border-bottom: 1px solid rgba(197, 137, 64, 0.25);
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .collection-heading span {
             color: var(--brown-dark);
-            font-weight: 700;
-            letter-spacing: 0.5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 2px;
         }
-
-        .tagline {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.35rem;
-            color: var(--gold-accent);
-            font-style: italic;
-            margin-top: 0.2rem;
+        
+        /* RESPONSIVIDADE DO CABEÇALHO */
+        
+        @media (max-width: 600px) {
+        
+            .top-bar {
+                min-height: 36px;
+                padding: 0.4rem 1rem;
+            }
+        
+            .instagram-top {
+                font-size: 0.72rem;
+            }
+        
+            header {
+                padding: 1rem 0.8rem 1.5rem;
+            }
+        
+            .logo-container {
+                width: 240px;
+                max-width: 90%;
+                margin-top: 1rem;
+            }
+        
+            .logo-container img {
+                max-height: 160px;
+            }
+        
+            .collection-heading {
+                padding: 0.85rem;
+            }
+        
+            .collection-heading span {
+                font-size: 0.72rem;
+                letter-spacing: 1.5px;
+            }
         }
-
-        .social-links {
-            margin-top: 1.2rem;
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn-outline {
-            text-decoration: none;
-            color: var(--brown-dark);
-            border: 1px solid var(--gold-accent);
-            padding: 0.5rem 1.2rem;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .btn-outline:hover {
-            background-color: var(--gold-accent);
-            color: #fff;
-        }
-
         /* FILTROS */
 
         .filter-nav {
@@ -436,45 +486,52 @@
 
     <!-- CABEÇALHO -->
 
-    <header>
+    <!-- BARRA SUPERIOR -->
 
+    <div class="top-bar">
+    
+        <a
+            href="https://www.instagram.com/caixaseregalos/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="instagram-top"
+            aria-label="Visitar Instagram Caixas & Regalos"
+        >
+    
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
+            </svg>
+    
+            @caixaseregalos
+    
+        </a>
+    
+    </div>
+    
+    <!-- CABEÇALHO PRINCIPAL -->
+    
+    <header>
+    
         <div class="logo-container">
+    
             <img
                 src="caixaseregalos_logo.jpeg"
-                alt="Logo Caixas & Regalos"
+                alt="Caixas & Regalos - Presentes com significado"
             >
+    
         </div>
-
-        <h1>Caixas & Regalos</h1>
-
-        <p class="tagline">
-            Presentes com significado
-        </p>
-
-        <div class="social-links">
-
-            <a
-                href="https://www.instagram.com/caixaseregalos/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-outline"
-            >
-                @caixaseregalos
-            </a>
-
-            <a
-                href="https://wa.me/5551994820606"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-outline"
-            >
-                Falar no WhatsApp
-            </a>
-
-        </div>
-
+    
     </header>
-
+    
+    <!-- FAIXA DA COLEÇÃO -->
+    
+    <div class="collection-heading">
+    
+        <span>EXPLORE NOSSA COLEÇÃO</span>
+    
+    </div>
     <!-- FILTROS DE CATEGORIA -->
 
     <nav class="filter-nav" id="filter-container" aria-label="Categorias de produtos">
