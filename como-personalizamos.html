@@ -1,1 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como Personalizamos | Caixas & Regalos</title>
+    <link rel="stylesheet" href="estilo.css">
+    <style>
+        .etapa-linha {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            margin-bottom: 40px;
+        }
+        .etapa-foto img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid var(--card-bege);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .etapa-conteudo {
+            flex: 1;
+            border: 1px solid var(--dourado);
+            border-radius: 8px;
+            padding: 25px;
+            position: relative;
+            background-color: rgba(255, 255, 255, 0.35);
+        }
+        .badge-etapa {
+            background-color: var(--card-bege);
+            border: 1px solid var(--dourado);
+            color: var(--marrom-escuro);
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 4px 16px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .etapa-conteudo h3 {
+            color: var(--marrom-escuro);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+        @media (max-width: 650px) {
+            .etapa-linha { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="http://caixaseregalos.com.br" alt="Caixas & Regalos" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Catálogo</a></li>
+                <li><a href="sobre.html">Sobre a Marca</a></li>
+                <li><a href="colecoes.html">Coleções</a></li>
+                <li><a href="caixas-especiais.html">Caixas Especiais</a></li>
+                <li><a href="como-personalizamos.html" class="ativo">Como Personalizamos</a></li>
+            </ul>
+        </nav>
+    </header>
 
+    <main class="container">
+        <h1 class="titulo-pagina">Como personalizamos seu presente</h1>
+        <div class="divisor-dourado"></div>
+        <p class="subtitulo-pagina">Um processo simples e acolhedor, pensado para transformar ideias em detalhes que tornam cada presente único.</p>
+
+        <div class="etapa-linha">
+            <div class="etapa-foto">
+                <img src="imagens/etapa-01.jpeg" alt="Compartilhe sua ideia">
+            </div>
+            <div class="etapa-conteudo">
+                <span class="badge-etapa">Etapa 01</span>
+                <h3>Compartilhe sua ideia</h3>
+                <p>Conte-nos sobre a ocasião, quem será presenteado e suas preferências. Juntos, vamos definir os detalhes do presente.</p>
+            </div>
+        </div>
+
+        <div class="etapa-linha">
+            <div class="etapa-foto">
+                <img src="imagens/etapa-02.jpeg" alt="Criamos para você">
+            </div>
+            <div class="etapa-conteudo">
+                <span class="badge-etapa">Etapa 02</span>
+                <h3>Criamos para você</h3>
+                <p>Selecionamos os produtos, as cores e os elementos personalizados. Após sua aprovação, iniciamos a produção com carinho e dedicação.</p>
+            </div>
+        </div>
+
+        <div class="etapa-linha">
+            <div class="etapa-foto">
+                <img src="imagens/etapa-03.jpeg" alt="Pronto para encantar">
+            </div>
+            <div class="etapa-conteudo">
+                <span class="badge-etapa">Etapa 03</span>
+                <h3>Pronto para encantar</h3>
+                <p>Finalizamos cada detalhe e preparamos uma embalagem especial, para que a experiência de presentear seja inesquecível.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Caixas & Regalos — Presentes com significado.</p>
+    </footer>
+</body>
+</html>
