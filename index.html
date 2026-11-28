@@ -140,123 +140,39 @@
             letter-spacing: 2px;
         }
         
-        /* RESPONSIVIDADE DO CABEÇALHO */
-        
+        /* RESPONSIVIDADE DO CABEÇALHO — PADRÃO SOBRE.HTML */
+
         @media (max-width: 768px) {
-        
+
             .top-bar {
                 padding: 0.4rem 1rem;
             }
-        
-            .instagram-top {
-                font-size: 0.72rem;
-            }
-        
-            header {
-                padding: 1rem 0.8rem 14px;
-            }
-        
+
             .logo-container {
                 width: 240px;
             }
-        
-            .logo-container img {
-                max-height: 160px;
+
+            .main-nav {
+                gap: 0.5rem 1rem;
+                margin-top: 1rem;
             }
-        
+
+            .main-nav a {
+                font-size: 0.7rem;
+            }
+
+            /* Ajustes da faixa de apresentação da galeria */
             .collection-heading {
                 padding: 0.85rem;
             }
-        
+
             .collection-heading span {
                 font-size: 0.72rem;
                 letter-spacing: 1.5px;
             }
+
         }
 
-        /* LOGO COMO LINK */
-
-        .logo-container a {
-            display: block;
-        }
-        
-        /* NAVEGAÇÃO PRINCIPAL */
-        
-        .main-nav {
-            width: 100%;
-            margin: 1.5rem auto 0;
-            padding: 0 1rem;
-        }
-        
-        .main-nav ul {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            list-style: none;
-        }
-        
-        .main-nav li {
-            margin: 0;
-            padding: 0;
-        }
-        
-        .main-nav a {
-            display: block;
-            padding: 0.65rem 1.1rem;
-            color: var(--brown-dark);
-            text-decoration: none;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 0.82rem;
-            font-weight: 500;
-            border-radius: 25px;
-            border: 1px solid transparent;
-            transition: all 0.3s ease;
-        }
-        
-        /* EFEITO AO PASSAR O MOUSE */
-        
-        .main-nav a:hover {
-            color: var(--gold-accent);
-            border-color: rgba(197, 137, 64, 0.35);
-        }
-        
-        /* PÁGINA ATUAL */
-        
-        .main-nav a.ativo {
-            background-color: var(--brown-dark);
-            color: #fff;
-            border-color: var(--brown-dark);
-        }
-        
-        /* ACESSIBILIDADE */
-        
-        .main-nav a:focus-visible {
-            outline: 3px solid var(--gold-light);
-            outline-offset: 3px;
-        }
-        
-        /* RESPONSIVIDADE */
-        
-        @media (max-width: 600px) {
-        
-            .main-nav {
-                margin-top: 1rem;
-                padding: 0 0.5rem;
-            }
-        
-            .main-nav ul {
-                gap: 0.35rem;
-            }
-        
-            .main-nav a {
-                padding: 0.55rem 0.8rem;
-                font-size: 0.72rem;
-            }
-        
-        }
-        
         /* FILTROS */
 
         .filter-nav {
@@ -622,21 +538,38 @@
 
     <!-- CABEÇALHO PRINCIPAL -->
     <header>
+
         <div class="logo-container">
-            <a href="index.html" aria-label="Página inicial">
-                <img src="caixaseregalos_logo.png"
-                     alt="Caixas & Regalos - Presentes com significado">
+
+            <a href="index.html">
+
+                <img
+                    src="caixaseregalos_logo.png"
+                    alt="Caixas & Regalos - Presentes com significado"
+                >
+
             </a>
+
         </div>
-        <nav class="main-nav" aria-label="Navegação principal">
-            <ul>
-                <li><a href="index.html" class="ativo" aria-current="page">Catálogo</a></li>
-                <li><a href="sobre.html">Sobre a Marca</a></li>
-                <li><a href="colecoes.html">Coleções</a></li>
-                <li><a href="caixas-especiais.html">Caixas Especiais</a></li>
-                <li><a href="como-personalizamos.html">Como Personalizamos</a></li>
-            </ul>
+
+        <!-- MENU DE NAVEGAÇÃO -->
+
+        <nav class="main-nav" aria-label="Menu principal">
+
+            <a href="index.html" class="ativo" aria-current="page">Catálogo</a>
+
+            <a href="sobre.html">Sobre a Marca</a>
+
+            <a href="colecoes.html">Coleções</a>
+
+            <a href="caixas-especiais.html">Caixas Especiais</a>
+
+            <a href="como-personalizamos.html">
+                Como Personalizamos
+            </a>
+
         </nav>
+
     </header>
 
     <!-- FAIXA DA COLEÇÃO -->
