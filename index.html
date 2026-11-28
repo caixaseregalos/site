@@ -330,6 +330,10 @@
         }
         
         .btn-whatsapp {
+            width: 100%;
+            border: 0;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -517,6 +521,124 @@
                 transition-duration: 0.01ms !important;
             }
         }
+
+        /* CARRINHO DE ENCOMENDAS */
+        .cart-toggle {
+            position: fixed;
+            right: 24px;
+            bottom: 98px;
+            z-index: 1001;
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 0;
+            border-radius: 999px;
+            padding: 13px 18px;
+            background: var(--brown-dark);
+            color: #fff;
+            font: 500 0.88rem 'Montserrat', sans-serif;
+            box-shadow: 0 5px 18px rgba(0,0,0,.22);
+            cursor: pointer;
+        }
+        .cart-toggle:hover { background: var(--gold-accent); }
+        .cart-count {
+            display: inline-flex;
+            min-width: 23px;
+            height: 23px;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--brown-dark);
+            font-size: .75rem;
+            font-weight: 700;
+        }
+        .cart-panel {
+            display: none;
+            position: fixed;
+            z-index: 1100;
+            right: 20px;
+            bottom: 158px;
+            width: min(440px, calc(100vw - 28px));
+            max-height: min(76vh, 680px);
+            overflow: auto;
+            padding: 20px;
+            border: 1px solid rgba(197,137,64,.35);
+            border-radius: 14px;
+            background: #fff;
+            color: var(--text-main);
+            box-shadow: 0 12px 38px rgba(0,0,0,.24);
+        }
+        .cart-panel.open { display: block; }
+        .cart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .cart-header h2 {
+            color: var(--brown-dark);
+            font: 600 1.35rem 'Cormorant Garamond', serif;
+        }
+        .cart-close {
+            border: 0;
+            background: transparent;
+            color: var(--brown-dark);
+            font-size: 1.7rem;
+            cursor: pointer;
+        }
+        .cart-empty { padding: 18px 4px; color: var(--text-muted); text-align: center; }
+        .cart-item {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) auto;
+            gap: 8px 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(197,137,64,.22);
+        }
+        .cart-item-name { color: var(--brown-dark); font-weight: 600; font-size: .88rem; }
+        .cart-item-code, .cart-item-price { color: var(--text-muted); font-size: .78rem; }
+        .cart-item-controls { display: flex; align-items: center; gap: 7px; }
+        .cart-item-controls button {
+            width: 27px; height: 27px; border: 1px solid #d8c8b7; border-radius: 6px;
+            background: #fbf7f2; color: var(--brown-dark); cursor: pointer;
+        }
+        .cart-item-controls .cart-remove { width: auto; padding: 0 7px; color: #9b3428; }
+        .cart-item-subtotal { grid-column: 1 / -1; text-align: right; font-size: .84rem; font-weight: 600; }
+        .cart-total {
+            display: flex; justify-content: space-between; gap: 12px;
+            padding: 16px 0 8px; color: var(--brown-dark); font-weight: 700;
+        }
+        .cart-disclaimer {
+            margin: 8px 0 15px; padding: 10px 12px; border-radius: 8px;
+            background: #fbf7f2; color: var(--text-muted); font-size: .74rem; line-height: 1.5;
+        }
+        .cart-continue {
+            width: 100%;
+            margin: 0 0 9px;
+            border: 1px solid rgba(197,137,64,.45);
+            border-radius: 8px;
+            padding: 11px 9px;
+            background: #fffaf4;
+            color: var(--brown-dark);
+            font: 500 .8rem 'Montserrat', sans-serif;
+            cursor: pointer;
+        }
+        .cart-continue:hover { background: #f6eee4; }
+        .cart-actions { display: flex; gap: 9px; }
+        .cart-actions button {
+            flex: 1; border: 0; border-radius: 8px; padding: 11px 9px;
+            font: 500 .78rem 'Montserrat', sans-serif; cursor: pointer;
+        }
+        .cart-clear { background: #eee7df; color: var(--brown-dark); }
+        .cart-send { background: #25D366; color: #173b25; }
+        .cart-send:disabled { opacity: .45; cursor: not-allowed; }
+        @media (max-width: 600px) {
+            .cart-toggle { right: 14px; bottom: 92px; padding: 11px 15px; }
+            .cart-panel { right: 10px; bottom: 148px; width: calc(100vw - 20px); padding: 16px; }
+        }
+
     </style>
 </head>
 
@@ -616,6 +738,28 @@
         ></div>
 
     </main>
+
+
+    <!-- CARRINHO DE ENCOMENDAS -->
+    <button class="cart-toggle" id="cartToggle" type="button" aria-expanded="false" aria-controls="cartPanel">
+        <span aria-hidden="true">🛒</span> Minha Encomenda
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <section class="cart-panel" id="cartPanel" aria-label="Carrinho de encomendas" aria-live="polite">
+        <div class="cart-header">
+            <h2>Minha Encomenda</h2>
+            <button class="cart-close" id="cartClose" type="button" aria-label="Fechar carrinho">&times;</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="cart-total"><span>Total estimado</span><span id="cartTotal">R$ 0,00</span></div>
+        <p class="cart-disclaimer">Os valores apresentados são estimativas calculadas com base nos preços “a partir de” informados no catálogo. O preço final poderá ser alterado conforme os detalhes e o tipo de personalização solicitada, mediante confirmação.</p>
+        <button class="cart-continue" id="cartContinue" type="button">Continuar escolhendo produtos</button>
+        <div class="cart-actions">
+            <button class="cart-clear" id="cartClear" type="button">Limpar carrinho</button>
+            <button class="cart-send" id="cartSend" type="button" disabled>Enviar pelo WhatsApp</button>
+        </div>
+    </section>
 
     <!-- MODAL DE FOTOGRAFIA -->
 
@@ -1471,12 +1615,6 @@
 
                 const imgPath = `${IMAGE_FOLDER}${item.id}.jpeg`;
 
-                const waText = encodeURIComponent(
-                    `Olá! Gostei do item ${item.titulo} (Ref: ${item.id}) do portfólio Caixas & Regalos e gostaria de mais informações.`
-                );
-
-                const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
-
                 // CARTÃO
 
                 const card = document.createElement("article");
@@ -1603,17 +1741,12 @@
                 
                 // BOTÃO WHATSAPP
                 
-                const waButton = document.createElement("a");
-                
-                waButton.href = waLink;
-                
-                waButton.target = "_blank";
-                
-                waButton.rel = "noopener noreferrer";
-                
+                const waButton = document.createElement("button");
+
+                waButton.type = "button";
                 waButton.className = "btn-whatsapp";
-                
-                waButton.textContent = "Encomendar via WhatsApp";
+                waButton.textContent = "Adicionar ao carrinho";
+                waButton.addEventListener("click", () => addToCart(item));
                 
                 // MONTAGEM
 
@@ -1708,6 +1841,169 @@
             }
 
         });
+
+
+        // =====================================================
+        // CARRINHO DE ENCOMENDAS
+        // =====================================================
+
+        const cart = new Map();
+        const cartToggle = document.getElementById("cartToggle");
+        const cartPanel = document.getElementById("cartPanel");
+        const cartClose = document.getElementById("cartClose");
+        const cartItemsEl = document.getElementById("cartItems");
+        const cartCountEl = document.getElementById("cartCount");
+        const cartTotalEl = document.getElementById("cartTotal");
+        const cartSend = document.getElementById("cartSend");
+
+        function formatCurrency(value) {
+            return Number(value || 0).toLocaleString("pt-BR", {
+                style: "currency", currency: "BRL"
+            });
+        }
+
+        function addToCart(item) {
+            const key = item.codigo || item.id;
+            const existing = cart.get(key);
+            if (existing) existing.quantidade += 1;
+            else cart.set(key, { ...item, quantidade: 1 });
+            renderCart();
+            openCart();
+        }
+
+        function changeCartQuantity(key, delta) {
+            const item = cart.get(key);
+            if (!item) return;
+            item.quantidade += delta;
+            if (item.quantidade <= 0) cart.delete(key);
+            renderCart();
+        }
+
+        function removeCartItem(key) {
+            cart.delete(key);
+            renderCart();
+        }
+
+        function renderCart() {
+            cartItemsEl.innerHTML = "";
+            let quantityTotal = 0;
+            let valueTotal = 0;
+
+            if (cart.size === 0) {
+                const empty = document.createElement("p");
+                empty.className = "cart-empty";
+                empty.textContent = "Seu carrinho está vazio. Adicione produtos do catálogo para montar sua encomenda.";
+                cartItemsEl.appendChild(empty);
+            }
+
+            cart.forEach((item, key) => {
+                const unitPrice = Number(item.preco) || 0;
+                const subtotal = unitPrice * item.quantidade;
+                quantityTotal += item.quantidade;
+                valueTotal += subtotal;
+
+                const row = document.createElement("article");
+                row.className = "cart-item";
+
+                const details = document.createElement("div");
+                const name = document.createElement("div");
+                name.className = "cart-item-name";
+                name.textContent = item.titulo;
+                const code = document.createElement("div");
+                code.className = "cart-item-code";
+                code.textContent = `Cód. ${item.codigo || item.id}`;
+                const price = document.createElement("div");
+                price.className = "cart-item-price";
+                price.textContent = `${formatCurrency(unitPrice)} por unidade`;
+                details.append(name, code, price);
+
+                const controls = document.createElement("div");
+                controls.className = "cart-item-controls";
+                const minus = document.createElement("button");
+                minus.type = "button";
+                minus.textContent = "−";
+                minus.setAttribute("aria-label", `Diminuir quantidade de ${item.titulo}`);
+                minus.addEventListener("click", () => changeCartQuantity(key, -1));
+                const qty = document.createElement("span");
+                qty.textContent = item.quantidade;
+                const plus = document.createElement("button");
+                plus.type = "button";
+                plus.textContent = "+";
+                plus.setAttribute("aria-label", `Aumentar quantidade de ${item.titulo}`);
+                plus.addEventListener("click", () => changeCartQuantity(key, 1));
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.className = "cart-remove";
+                remove.textContent = "Remover";
+                remove.addEventListener("click", () => removeCartItem(key));
+                controls.append(minus, qty, plus, remove);
+
+                const lineTotal = document.createElement("div");
+                lineTotal.className = "cart-item-subtotal";
+                lineTotal.textContent = `Subtotal estimado: ${formatCurrency(subtotal)}`;
+                row.append(details, controls, lineTotal);
+                cartItemsEl.appendChild(row);
+            });
+
+            cartCountEl.textContent = quantityTotal;
+            cartTotalEl.textContent = formatCurrency(valueTotal);
+            cartSend.disabled = cart.size === 0;
+        }
+
+        function openCart() {
+            cartPanel.classList.add("open");
+            cartToggle.setAttribute("aria-expanded", "true");
+        }
+
+        function closeCart() {
+            cartPanel.classList.remove("open");
+            cartToggle.setAttribute("aria-expanded", "false");
+        }
+
+        cartToggle.addEventListener("click", () => {
+            if (cartPanel.classList.contains("open")) closeCart();
+            else openCart();
+        });
+        cartClose.addEventListener("click", closeCart);
+        document.getElementById("cartContinue").addEventListener("click", () => {
+            closeCart();
+            const gallery = document.getElementById("gallery");
+            if (gallery) gallery.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        document.getElementById("cartClear").addEventListener("click", () => {
+            cart.clear();
+            renderCart();
+        });
+
+        cartSend.addEventListener("click", () => {
+            if (cart.size === 0) return;
+            const lines = [
+                "Olá! Gostaria de fazer uma encomenda com os seguintes produtos:",
+                ""
+            ];
+            let total = 0;
+            cart.forEach(item => {
+                const unit = Number(item.preco) || 0;
+                const subtotal = unit * item.quantidade;
+                total += subtotal;
+                lines.push(
+                    `• Cód. ${item.codigo || item.id} — ${item.titulo}`,
+                    `  Quantidade: ${item.quantidade} | Unitário estimado: ${formatCurrency(unit)} | Subtotal: ${formatCurrency(subtotal)}`
+                );
+            });
+            lines.push(
+                "",
+                `TOTAL ESTIMADO: ${formatCurrency(total)}`,
+                "",
+                "Sei que os valores são estimados e podem ser alterados conforme a personalização solicitada. Gostaria de confirmar os detalhes e o valor final.",
+                "",
+                "Obrigado(a)!"
+            );
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        });
+
+        renderCart();
 
         // =====================================================
         // INICIALIZAÇÃO
