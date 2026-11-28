@@ -39,72 +39,68 @@
             line-height: 1.6;
         }
 
-        /* CABEÇALHO */
+        <!-- CABEÇALHO -->
 
-        header {
-            background-color: var(--bg-cream);
-            text-align: center;
-            padding: 0.5px 1rem 20px;
-            position: relative;
-            border-bottom: 1px solid rgba(197, 137, 64, 0.25);
-        }
+        <div class="top-bar">
+            <a
+                href="https://www.instagram.com/caixaseregalos/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="instagram-top"
+                aria-label="Visitar Instagram Caixas & Regalos"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="17.5" cy="6.5" r="0.8"
+                        fill="currentColor"/>
+                </svg>
+                @caixaseregalos
+            </a>
+        </div>
         
-        /* BARRA SUPERIOR */
+        <header>
         
-        .top-bar {
-            background-color: var(--brown-dark);
-            min-height: 38px;
-            padding: 0.45rem 2rem;
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-        }
+            <!-- LOGO -->
+            <div class="logo-container">
+                <a href="index.html" aria-label="Página inicial">
+                    <img
+                        src="caixaseregalos_logo.png"
+                        alt="Caixas & Regalos - Presentes com significado"
+                    >
+                </a>
+            </div>
         
-        .instagram-top {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #fff;
-            text-decoration: none;
-            font-size: 0.78rem;
-            font-weight: 500;
-            letter-spacing: 0.3px;
-            transition: color 0.3s ease;
-        }
+            <!-- NAVEGAÇÃO PRINCIPAL -->
+            <nav class="main-nav" aria-label="Navegação principal">
         
-        .instagram-top:hover {
-            color: var(--gold-light);
-        }
+                <ul>
+                    <li>
+                        <a href="index.html">Catálogo</a>
+                    </li>
         
-        .instagram-top svg {
-            width: 17px;
-            height: 17px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-        }
+                    <li>
+                        <a href="sobre.html">Sobre a Marca</a>
+                    </li>
         
-        /* LOGO CENTRALIZADA */
+                    <li>
+                        <a href="colecoes.html">Coleções</a>
+                    </li>
         
-        .logo-container {
-            width: 280px;
-            max-width: 85%;
-            height: auto;
-            margin: 1.5rem auto 0;
-            overflow: visible;
-            border: none;
-            border-radius: 0;
-            box-shadow: none;
-            background: transparent;
-        }
+                    <li>
+                        <a href="caixas-especiais.html">Caixas Especiais</a>
+                    </li>
         
-        .logo-container img {
-            width: 100%;
-            height: auto;
-            max-height: 190px;
-            object-fit: contain;
-            display: block;
-        }
+                    <li>
+                        <a href="como-personalizamos.html">
+                            Como Personalizamos
+                        </a>
+                    </li>
+                </ul>
+        
+            </nav>
+        
+        </header>
         
         /* FAIXA DE APRESENTAÇÃO DA GALERIA */
         
@@ -159,6 +155,90 @@
                 letter-spacing: 1.5px;
             }
         }
+
+        /* LOGO COMO LINK */
+
+        .logo-container a {
+            display: block;
+        }
+        
+        /* NAVEGAÇÃO PRINCIPAL */
+        
+        .main-nav {
+            width: 100%;
+            margin: 1.5rem auto 0;
+            padding: 0 1rem;
+        }
+        
+        .main-nav ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            list-style: none;
+        }
+        
+        .main-nav li {
+            margin: 0;
+            padding: 0;
+        }
+        
+        .main-nav a {
+            display: block;
+            padding: 0.65rem 1.1rem;
+            color: var(--brown-dark);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 500;
+            border-radius: 25px;
+            border: 1px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        /* EFEITO AO PASSAR O MOUSE */
+        
+        .main-nav a:hover {
+            color: var(--gold-accent);
+            border-color: rgba(197, 137, 64, 0.35);
+        }
+        
+        /* PÁGINA ATUAL */
+        
+        .main-nav a.ativo {
+            background-color: var(--brown-dark);
+            color: #fff;
+            border-color: var(--brown-dark);
+        }
+        
+        /* ACESSIBILIDADE */
+        
+        .main-nav a:focus-visible {
+            outline: 3px solid var(--gold-light);
+            outline-offset: 3px;
+        }
+        
+        /* RESPONSIVIDADE */
+        
+        @media (max-width: 600px) {
+        
+            .main-nav {
+                margin-top: 1rem;
+                padding: 0 0.5rem;
+            }
+        
+            .main-nav ul {
+                gap: 0.35rem;
+            }
+        
+            .main-nav a {
+                padding: 0.55rem 0.8rem;
+                font-size: 0.72rem;
+            }
+        
+        }
+        
         /* FILTROS */
 
         .filter-nav {
@@ -1702,6 +1782,40 @@
         renderGallery();
 
     </script>
+
+    // =====================================================
+    // NAVEGAÇÃO - IDENTIFICAÇÃO DA PÁGINA ATUAL
+    // =====================================================
+    
+    document.addEventListener("DOMContentLoaded", () => {
+    
+        const currentPage = window.location.pathname
+            .split("/")
+            .pop()
+            .toLowerCase();
+    
+        const links = document.querySelectorAll(".main-nav a");
+    
+        links.forEach(link => {
+    
+            const linkPage = link.getAttribute("href")
+                .split("/")
+                .pop()
+                .toLowerCase();
+    
+            const isCurrentPage = linkPage === currentPage;
+    
+            link.classList.toggle("ativo", isCurrentPage);
+    
+            if (isCurrentPage) {
+                link.setAttribute("aria-current", "page");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+    
+        });
+    
+    });
 
 </body>
 </html>
