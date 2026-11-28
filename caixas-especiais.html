@@ -208,6 +208,14 @@
             border: 1px solid rgba(197, 137, 64, 0.2);
         }
 
+        .kit-destaque img.imagem-kit-15-anos {
+            aspect-ratio: auto;
+            height: auto;
+            object-fit: contain;
+            object-position: center;
+            background-color: var(--bg-cream);
+        }
+
         /* TÍTULOS DOS KITS */
 
         .kit-titulo {
@@ -261,11 +269,14 @@
 
         .kit-item img {
             width: 100%;
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
+            height: auto;
+            aspect-ratio: auto;
+            object-fit: contain;
+            object-position: center;
             border-radius: 9px;
             display: block;
             margin-bottom: 20px;
+            background-color: var(--bg-cream);
         }
 
         .kit-item .kit-titulo {
@@ -510,6 +521,7 @@
                 src="imagens/kit-15-anos.jpeg"
                 alt="Memórias de 15 Anos"
                 loading="lazy"
+                class="imagem-kit-15-anos"
             >
 
             <div class="ornamento">✧</div>
