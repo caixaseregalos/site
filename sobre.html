@@ -1,1 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre a Marca | Caixas & Regalos</title>
+    <link rel="stylesheet" href="estilo.css">
+    <style>
+        .grid-sobre {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .bloco-texto h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--marrom-escuro);
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+        .bloco-texto p {
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+        .caixa-destaque {
+            border: 1px solid var(--dourado);
+            padding: 25px;
+            text-align: center;
+            border-radius: 6px;
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+        .caixa-destaque .coracao {
+            color: var(--dourado);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        .caixa-destaque p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--marrom-escuro);
+            margin: 0;
+        }
+        .foto-sobre img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        @media (max-width: 768px) {
+            .grid-sobre { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="http://caixaseregalos.com.br" alt="Caixas & Regalos" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Catálogo</a></li>
+                <li><a href="sobre.html" class="ativo">Sobre a Marca</a></li>
+                <li><a href="colecoes.html">Coleções</a></li>
+                <li><a href="caixas-especiais.html">Caixas Especiais</a></li>
+                <li><a href="como-personalizamos.html">Como Personalizamos</a></li>
+            </ul>
+        </nav>
+    </header>
 
+    <main class="container">
+        <h1 class="titulo-pagina">Sobre a Marca</h1>
+        <div class="divisor-dourado"></div>
+
+        <div class="grid-sobre">
+            <div class="bloco-texto">
+                <h2>Presentes que contam histórias.</h2>
+                <p>A Caixas & Regalos nasceu do desejo de transformar gestos em memórias por meio de presentes personalizados, cheios de intenção e beleza.</p>
+
+                <h2>Cuidado em cada detalhe.</h2>
+                <p>Cada criação é feita com dedicação, materiais selecionados e um olhar atento aos acabamentos. Valorizamos o feito à mão, o tempo dedicado e o encanto que só o artesanal carrega.</p>
+
+                <div class="caixa-destaque">
+                    <div class="coracao">♥</div>
+                    <p>Mais do que presentes, criamos experiências que ficam.</p>
+                </div>
+            </div>
+
+            <div class="foto-sobre">
+                <img src="imagens/caixa-sobre.jpeg" alt="Caixa presente com laço dourado">
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2026 Caixas & Regalos — Presentes com significado.</p>
+    </footer>
+</body>
+</html>
