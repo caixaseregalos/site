@@ -523,65 +523,134 @@
         }
 
         /* CARRINHO DE ENCOMENDAS */
+        
         .cart-toggle {
             position: fixed;
             right: 24px;
             bottom: 98px;
-            z-index: 1001;
             z-index: 900;
+        
             display: flex;
             align-items: center;
-            gap: 9px;
+            justify-content: center;
+            gap: 10px;
+        
             border: 0;
             border-radius: 999px;
             padding: 13px 18px;
+        
             background: var(--brown-dark);
             color: #fff;
+        
             font: 500 0.88rem 'Montserrat', sans-serif;
+        
             box-shadow: 0 5px 18px rgba(0,0,0,.22);
+        
             cursor: pointer;
+        
+            transition:
+                background 0.3s ease,
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
         }
-        .cart-toggle:hover { background: var(--gold-accent); }
+        
+        .cart-toggle:hover {
+            background: var(--gold-accent);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(0,0,0,.25);
+        }
+        
+        /* ÍCONE DO CARRINHO */
+        
+        .cart-icon {
+            width: 23px;
+            height: 23px;
+        
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        
+            color: var(--gold-light);
+            flex-shrink: 0;
+        }
+        
+        .cart-icon svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+        
+        .cart-label {
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+        
+        /* CONTADOR DE PRODUTOS */
+        
         .cart-count {
             display: inline-flex;
             min-width: 23px;
             height: 23px;
+        
             align-items: center;
             justify-content: center;
+        
             border-radius: 50%;
-            background: #fff;
+        
+            background: var(--gold-light);
             color: var(--brown-dark);
+        
             font-size: .75rem;
             font-weight: 700;
         }
+        
+        /* PAINEL DO CARRINHO */
+        
         .cart-panel {
             display: none;
+        
             position: fixed;
             z-index: 1100;
+        
             right: 20px;
             bottom: 158px;
+        
             width: min(440px, calc(100vw - 28px));
             max-height: min(76vh, 680px);
+        
             overflow: auto;
+        
             padding: 20px;
+        
             border: 1px solid rgba(197,137,64,.35);
             border-radius: 14px;
+        
             background: #fff;
             color: var(--text-main);
+        
             box-shadow: 0 12px 38px rgba(0,0,0,.24);
         }
-        .cart-panel.open { display: block; }
+        
+        .cart-panel.open {
+            display: block;
+        }
+        
+        /* CABEÇALHO DO PAINEL */
+        
         .cart-header {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 12px;
+        
             margin-bottom: 14px;
         }
+        
         .cart-header h2 {
             color: var(--brown-dark);
             font: 600 1.35rem 'Cormorant Garamond', serif;
         }
+        
         .cart-close {
             border: 0;
             background: transparent;
@@ -589,54 +658,182 @@
             font-size: 1.7rem;
             cursor: pointer;
         }
-        .cart-empty { padding: 18px 4px; color: var(--text-muted); text-align: center; }
+        
+        /* CARRINHO VAZIO */
+        
+        .cart-empty {
+            padding: 18px 4px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+        
+        /* PRODUTOS DO CARRINHO */
+        
         .cart-item {
             display: grid;
             grid-template-columns: minmax(0,1fr) auto;
             gap: 8px 12px;
+        
             padding: 13px 0;
+        
             border-bottom: 1px solid rgba(197,137,64,.22);
         }
-        .cart-item-name { color: var(--brown-dark); font-weight: 600; font-size: .88rem; }
-        .cart-item-code, .cart-item-price { color: var(--text-muted); font-size: .78rem; }
-        .cart-item-controls { display: flex; align-items: center; gap: 7px; }
+        
+        .cart-item-name {
+            color: var(--brown-dark);
+            font-weight: 600;
+            font-size: .88rem;
+        }
+        
+        .cart-item-code,
+        .cart-item-price {
+            color: var(--text-muted);
+            font-size: .78rem;
+        }
+        
+        /* CONTROLES DE QUANTIDADE */
+        
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        
         .cart-item-controls button {
-            width: 27px; height: 27px; border: 1px solid #d8c8b7; border-radius: 6px;
-            background: #fbf7f2; color: var(--brown-dark); cursor: pointer;
+            width: 27px;
+            height: 27px;
+        
+            border: 1px solid #d8c8b7;
+            border-radius: 6px;
+        
+            background: #fbf7f2;
+            color: var(--brown-dark);
+        
+            cursor: pointer;
         }
-        .cart-item-controls .cart-remove { width: auto; padding: 0 7px; color: #9b3428; }
-        .cart-item-subtotal { grid-column: 1 / -1; text-align: right; font-size: .84rem; font-weight: 600; }
+        
+        .cart-item-controls .cart-remove {
+            width: auto;
+            padding: 0 7px;
+            color: #9b3428;
+        }
+        
+        .cart-item-subtotal {
+            grid-column: 1 / -1;
+            text-align: right;
+            font-size: .84rem;
+            font-weight: 600;
+        }
+        
+        /* TOTAL DA ENCOMENDA */
+        
         .cart-total {
-            display: flex; justify-content: space-between; gap: 12px;
-            padding: 16px 0 8px; color: var(--brown-dark); font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        
+            padding: 16px 0 8px;
+        
+            color: var(--brown-dark);
+            font-weight: 700;
         }
+        
+        /* AVISO SOBRE OS VALORES */
+        
         .cart-disclaimer {
-            margin: 8px 0 15px; padding: 10px 12px; border-radius: 8px;
-            background: #fbf7f2; color: var(--text-muted); font-size: .74rem; line-height: 1.5;
+            margin: 8px 0 15px;
+            padding: 10px 12px;
+        
+            border-radius: 8px;
+        
+            background: #fbf7f2;
+            color: var(--text-muted);
+        
+            font-size: .74rem;
+            line-height: 1.5;
         }
+        
+        /* BOTÃO CONTINUAR ESCOLHENDO */
+        
         .cart-continue {
             width: 100%;
             margin: 0 0 9px;
+        
             border: 1px solid rgba(197,137,64,.45);
             border-radius: 8px;
+        
             padding: 11px 9px;
+        
             background: #fffaf4;
             color: var(--brown-dark);
+        
             font: 500 .8rem 'Montserrat', sans-serif;
+        
             cursor: pointer;
         }
-        .cart-continue:hover { background: #f6eee4; }
-        .cart-actions { display: flex; gap: 9px; }
-        .cart-actions button {
-            flex: 1; border: 0; border-radius: 8px; padding: 11px 9px;
-            font: 500 .78rem 'Montserrat', sans-serif; cursor: pointer;
+        
+        .cart-continue:hover {
+            background: #f6eee4;
         }
-        .cart-clear { background: #eee7df; color: var(--brown-dark); }
-        .cart-send { background: #25D366; color: #173b25; }
-        .cart-send:disabled { opacity: .45; cursor: not-allowed; }
+        
+        /* AÇÕES DO CARRINHO */
+        
+        .cart-actions {
+            display: flex;
+            gap: 9px;
+        }
+        
+        .cart-actions button {
+            flex: 1;
+        
+            border: 0;
+            border-radius: 8px;
+        
+            padding: 11px 9px;
+        
+            font: 500 .78rem 'Montserrat', sans-serif;
+        
+            cursor: pointer;
+        }
+        
+        .cart-clear {
+            background: #eee7df;
+            color: var(--brown-dark);
+        }
+        
+        .cart-send {
+            background: #25D366;
+            color: #173b25;
+        }
+        
+        .cart-send:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+        
+        /* RESPONSIVIDADE - CELULAR */
+        
         @media (max-width: 600px) {
-            .cart-toggle { right: 14px; bottom: 92px; padding: 11px 15px; }
-            .cart-panel { right: 10px; bottom: 148px; width: calc(100vw - 20px); padding: 16px; }
+        
+            .cart-toggle {
+                right: 14px;
+                bottom: 92px;
+                padding: 11px 15px;
+                gap: 8px;
+            }
+        
+            .cart-icon {
+                width: 22px;
+                height: 22px;
+            }
+        
+            .cart-panel {
+                right: 10px;
+                bottom: 148px;
+                width: calc(100vw - 20px);
+                padding: 16px;
+            }
+        
         }
 
     </style>
@@ -741,9 +938,37 @@
 
 
     <!-- CARRINHO DE ENCOMENDAS -->
-    <button class="cart-toggle" id="cartToggle" type="button" aria-expanded="false" aria-controls="cartPanel">
-        <span aria-hidden="true">🛒</span> Minha Encomenda
+    <button class="cart-toggle" id="cartToggle" type="button"
+        aria-expanded="false" aria-controls="cartPanel">
+    
+        <span class="cart-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+    
+                <path d="M2.5 3H4.5L7.2 15.2C7.4 16.1 8.2 16.7 9.1 16.7H18.1C19 16.7 19.8 16.1 20 15.2L21.5 7H5.4"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"/>
+    
+                <path d="M8 10H19.8"
+                    stroke="currentColor"
+                    stroke-width="1.3"
+                    stroke-linecap="round"/>
+    
+                <circle cx="9.5" cy="20" r="1.3"
+                    fill="currentColor"/>
+    
+                <circle cx="17.5" cy="20" r="1.3"
+                    fill="currentColor"/>
+    
+            </svg>
+        </span>
+    
+        <span class="cart-label">Minha Encomenda</span>
+    
         <span class="cart-count" id="cartCount">0</span>
+    
     </button>
 
     <section class="cart-panel" id="cartPanel" aria-label="Carrinho de encomendas" aria-live="polite">
