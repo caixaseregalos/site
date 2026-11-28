@@ -268,29 +268,53 @@
         }
 
         .card-body {
-            padding: 1.2rem;
+            padding: 0.9rem 1rem 1.2rem;
             display: flex;
             flex-direction: column;
             flex-grow: 1;
-            justify-content: space-between;
-            gap: 1rem;
+            gap: 0.15rem;
+            justify-content: flex-start;
         }
-
-        .product-code {
-            font-size: 0.75rem;
-            color: var(--gold-accent);
-            font-weight: 600;
-            letter-spacing: 1px;
-        }
-
+        
         .product-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.35rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.15rem;
             color: var(--brown-dark);
-            margin: 0.2rem 0 0.5rem;
+            margin: 0 0 0.1rem;
             font-weight: 700;
+            line-height: 1.4;
         }
-
+        
+        .product-capacity,
+        .product-personalization {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            color: var(--brown-dark);
+            font-weight: 400;
+            line-height: 1.5;
+        }
+        
+        .product-price {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: var(--brown-dark);
+            font-weight: 400;
+            line-height: 1.5;
+        }
+        
+        .product-price strong {
+            font-weight: 800;
+        }
+        
+        .product-code {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            color: var(--brown-dark);
+            font-weight: 400;
+            letter-spacing: 0;
+            line-height: 1.5;
+        }
+        
         .btn-whatsapp {
             display: flex;
             align-items: center;
@@ -544,8 +568,8 @@
             Caixas Personalizadas
         </button>
 
-        <button class="filter-btn" data-category="Copos & Garrafas" aria-pressed="false">
-            Copos & Garrafas
+        <button class="filter-btn" data-category="Personalizados Essenciais" aria-pressed="false">
+            Personalizados Essenciais
         </button>
 
         <button class="filter-btn" data-category="Kits Presente" aria-pressed="false">
@@ -676,234 +700,355 @@
         // =====================================================
 
         const categorias = [
-            "Copos & Garrafas",
-            "Corporativo",
-            "Caixas Personalizadas",
+            "Personalizados Essenciais",
+            "Papelaria que Encanta",
+            "Presentes Personalizados",
+            "Encantos de Natal"
         ];
 
         const produtos = [
 
                     {
                         id: "P_0001",
-                        titulo: "Copos térmicos",
-                        categoria: "Copos & Garrafas"
+                        codigo: "017",
+                        titulo: "Copo Cuia Térmico",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 17 
                     },
                 
                     {
                         id: "P_0002",
-                        titulo: "Canecas com colher",
-                        categoria: "Copos & Garrafas"
+                        codigo: "012",
+                        titulo: "Caneca Mágica com Colher",
+                        capacidade: "325 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 74.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 12
                     },
                 
                     {
                         id: "P_0003",
-                        titulo: "Copos térmicos ",
-                        categoria: "Copos & Garrafas"
+                        codigo: "003",
+                        titulo: "Caneca Cerâmica Média",
+                        capacidade: "180 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 44.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 3
                     },
                 
                     {
                         id: "P_0004",
-                        titulo: "Kit Corporativo Personalizado",
-                        categoria: "Copos & Garrafas"
+                        codigo: "018",
+                        titulo: "Copo Térmico",
+                        capacidade: "475 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 18
                     },
                 
                     {
                         id: "P_0005",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "021",
+                        titulo: "Garrafa Térmica com Tampa Copo",
+                        capacidade: "300 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 109.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 21
                     },
                 
                     {
                         id: "P_0006",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "019",
+                        titulo: "Garrafa Térmica com Alça e Canudo",
+                        capacidade: "1200 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 109.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 19
                     },
                 
                     {
                         id: "P_0007",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "002",
+                        titulo: "Caneca Cerâmica com Colher",
+                        capacidade: "325 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 69.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 2
                     },
                 
                     {
                         id: "P_0008",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "022",
+                        titulo: "Squeeze",
+                        capacidade: "600 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 69.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 22
                     },
                 
                     {
                         id: "P_0009",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "011",
+                        titulo: "Canec Mágica com Colher",
+                        capacidade: "325 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 74.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 11
                     },
                 
                     {
                         id: "P_0010",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "006",
+                        titulo: "Caneca Mágica Fosca Interior Preto",
+                        capacidade: "325 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 64.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 6
                     },
                 
                     {
                         id: "P_0011",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "008",
+                        titulo: "Caneca Mágica Fosca Glitter",
+                        capacidade: "325 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 64.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 8
                     },
                 
                     {
                         id: "P_0012",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "020",
+                        titulo: "Garrafa Térmica Inox",
+                        capacidade: "800 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 149.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 20
                     },
                 
                     {
                         id: "P_0013",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "007",
+                        titulo: "Caneca Mágica Brilho",
+                        capacidade: "325 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 59.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 7
                     },
                 
                     {
                         id: "P_0014",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "010",
+                        titulo: "Caneca Cerâmica Tarja Mini",
+                        capacidade: "100 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 49.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 10
                     },
                 
                     {
                         id: "P_0015",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "013",
+                        titulo: "Caneca de Vidro",
+                        capacidade: "300 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 49.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 13
                     },
                 
                     {
                         id: "P_0016",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "009",
+                        titulo: "Caneca Cerâmica Tarja",
+                        capacidade: "325 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 64.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 9
                     },
                 
                     {
                         id: "P_0017",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "005",
+                        titulo: "Caneca Mágica Fosca Interior Branco",
+                        capacidade: "325 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 64.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 5
                     },
                 
                     {
                         id: "P_0018",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Corporativo"
+                        codigo: "090",
+                        titulo: "Chaveiro",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Papelaria que Encanta",
+                        ordem: 12
                     },
                 
                     {
                         id: "P_0019",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Corporativo"
+                        codigo: "091",
+                        titulo: "Bottom",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Papelaria que Encanta",
+                        ordem: 11
                     },
                 
                     {
                         id: "P_0020",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Corporativo"
+                        codigo: "092",
+                        titulo: "Imã",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Papelaria que Encanta",
+                        ordem: 10
                     },
                 
                     {
                         id: "P_0021",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Caixas Personalizadas"
+                        codigo: "093",
+                        titulo: "Urso Polar",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Encantos de Natal",
+                        ordem: 1
                     },
                 
                     {
                         id: "P_0022",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Corporativo"
+                        codigo: "094",
+                        titulo: "Planner com Capa de Couro Rosa",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Papelaria que Encanta",
+                        ordem: 8
                     },
                 
                     {
                         id: "P_0023",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Corporativo"
+                        codigo: "095",
+                        titulo: "Caneta",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Papelaria que Encanta",
+                        ordem: 9
                     },
                 
                     {
                         id: "P_0024",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Corporativo"
+                        codigo: "096",
+                        titulo: "Planner com Capa de Papelão Simples",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Papelaria que Encanta",
+                        ordem: 5
                     },
                 
                     {
                         id: "P_0025",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Corporativo"
+                        codigo: "097",
+                        titulo: "Planner com Capa de Papelão Grosso",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Papelaria que Encanta",
+                        ordem: 6
                     },
                 
                     {
                         id: "P_0026",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Corporativo"
+                        codigo: "098",
+                        titulo: "Planner com Capa de Couro Roxa",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Papelaria que Encanta",
+                        ordem: 4
                     },
                 
                     {
                         id: "P_0027",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Caixas Personalizadas"
+                        codigo: "099",
+                        titulo: "Mini Urso Polar",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Encantos de Natal",
+                        ordem: 2
                     },
                 
                     {
                         id: "P_0028",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Corporativo"
+                        codigo: "100",
+                        titulo: "Chaveiro com Abridor de Garrafa",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Presentes Personalizados",
+                        ordem: 1
                     },
                 
                     {
                         id: "P_0029",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Corporativo"
+                        codigo: "101",
+                        titulo: "Planner com Capa de Couro Preta",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Papelaria que Encanta",
+                        ordem: 7
                     },
                 
                     {
                         id: "P_0030",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
+                        codigo: "001",
+                        titulo: "Caneca Cerâmica Padrão",
+                        capacidade: "325 ml",
+                        personalizacao: "Personalização por sublimação.",
+                        preco: 49.90,
+                        categoria: "Personalizados Essenciais",
+                        ordem: 1
                     },
                 
                     {
                         id: "P_0031",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Corporativo"
+                        codigo: "102",
+                        titulo: "Boné",
+                        capacidade: "360 ml",
+                        personalizacao: "Personalização por UV DTF ou Laser.",
+                        preco: 59.90,
+                        categoria: "Presentes Personalizados",
+                        ordem: 2
                     },
-                
-                    {
-                        id: "P_0032",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
-                    },
-                
-                    {
-                        id: "P_0033",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
-                    },
-                
-                    {
-                        id: "P_0034",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
-                    },
-                
-                    {
-                        id: "P_0035",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
-                    },
-                
-                    {
-                        id: "P_0036",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
-                    },
-                
-                    {
-                        id: "P_0037",
-                        titulo: "Caixa Presente Especial",
-                        categoria: "Copos & Garrafas"
-                    }                               
+            
         ];
 
         // =====================================================
@@ -930,10 +1075,25 @@
 
             galleryEl.innerHTML = "";
 
-            const filtered = category === "todos"
-                ? produtos
-                : produtos.filter(item => item.categoria === category);
-
+            const filtered = produtos
+                .filter(item =>
+                    category === "todos" ||
+                    item.categoria === category
+                )
+                .sort((a, b) => {
+            
+                    // Primeiro organiza por categoria
+                    const categoriaA = categorias.indexOf(a.categoria);
+                    const categoriaB = categorias.indexOf(b.categoria);
+            
+                    if (category === "todos" && categoriaA !== categoriaB) {
+                        return categoriaA - categoriaB;
+                    }
+            
+                    // Depois organiza pela ordem definida
+                    return (a.ordem || 9999) - (b.ordem || 9999);
+            
+                });
             if (filtered.length === 0) {
 
                 const message = document.createElement("p");
@@ -1008,43 +1168,91 @@
                 });
 
                 // CORPO DO CARTÃO
-
+                
                 const cardBody = document.createElement("div");
-
+                
                 cardBody.className = "card-body";
-
+                
                 const info = document.createElement("div");
-
-                const code = document.createElement("span");
-
-                code.className = "product-code";
-
-                code.textContent = `REF: ${item.id}`;
-
+                
+                // TÍTULO
+                
                 const title = document.createElement("h2");
-
+                
                 title.className = "product-title";
-
+                
                 title.textContent = item.titulo;
-
-                info.appendChild(code);
-
+                
+                // CAPACIDADE
+                
+                const capacity = document.createElement("p");
+                
+                capacity.className = "product-capacity";
+                
+                capacity.textContent = `Capacidade: ${item.capacidade || "Consulte"}`;
+                
+                // PERSONALIZAÇÃO
+                
+                const personalization = document.createElement("p");
+                
+                personalization.className = "product-personalization";
+                
+                personalization.textContent =
+                    item.personalizacao || "";
+                
+                // PREÇO
+                
+                const price = document.createElement("p");
+                
+                price.className = "product-price";
+                
+                const priceLabel = document.createElement("span");
+                
+                priceLabel.textContent = "A partir de ";
+                
+                const priceValue = document.createElement("strong");
+                
+                priceValue.textContent = item.preco != null
+                    ? item.preco.toLocaleString("pt-BR", {
+                        style: "currency",
+                        currency: "BRL"
+                    })
+                    : "Sob consulta";
+                
+                price.appendChild(priceLabel);
+                
+                price.appendChild(priceValue);
+                
+                // CÓDIGO DO PRODUTO
+                
+                const code = document.createElement("p");
+                
+                code.className = "product-code";
+                
+                code.textContent = `Cód. ${item.codigo || item.id}`;
+                
+                // ORGANIZAÇÃO DAS INFORMAÇÕES
+                
                 info.appendChild(title);
-
+                info.appendChild(capacity);
+                info.appendChild(personalization);
+                info.appendChild(price);
+                info.appendChild(code);
+                
                 // BOTÃO WHATSAPP
-
+                
                 const waButton = document.createElement("a");
-
+                
                 waButton.href = waLink;
-
+                
                 waButton.target = "_blank";
-
+                
                 waButton.rel = "noopener noreferrer";
-
+                
                 waButton.className = "btn-whatsapp";
-
+                
                 waButton.textContent = "Encomendar via WhatsApp";
-
+                
                 // MONTAGEM
 
                 cardBody.appendChild(info);
