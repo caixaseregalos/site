@@ -1,1 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coleções | Caixas & Regalos</title>
+    <link rel="stylesheet" href="estilo.css">
+    <style>
+        .card-colecao {
+            background-color: var(--card-bege);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .card-colecao.invertido {
+            flex-direction: row-reverse;
+        }
+        .card-texto {
+            flex: 1;
+            text-align: center;
+        }
+        .card-texto h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--marrom-escuro);
+            margin-bottom: 12px;
+        }
+        .card-imagem {
+            flex: 1;
+        }
+        .card-imagem img {
+            width: 100%;
+            border-radius: 12px;
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .card-colecao, .card-colecao.invertido { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="http://caixaseregalos.com.br" alt="Caixas & Regalos" class="logo">
+        <nav>
+            <ul>
+                <li><a href="index.html">Catálogo</a></li>
+                <li><a href="sobre.html">Sobre a Marca</a></li>
+                <li><a href="colecoes.html" class="ativo">Coleções</a></li>
+                <li><a href="caixas-especiais.html">Caixas Especiais</a></li>
+                <li><a href="como-personalizamos.html">Como Personalizamos</a></li>
+            </ul>
+        </nav>
+    </header>
 
+    <main class="container">
+        <h1 class="titulo-pagina">Coleções</h1>
+        <p class="subtitulo-pagina">Descubra opções especiais para cada momento e para cada pessoa.</p>
+
+        <section class="card-colecao">
+            <div class="card-texto">
+                <h2>Personalizados Essenciais</h2>
+                <p>Produtos que transformam pequenos momentos do cotidiano em experiências especiais.</p>
+            </div>
+            <div class="card-imagem">
+                <img src="imagens/colecao-essenciais.jpeg" alt="Personalizados Essenciais">
+            </div>
+        </section>
+
+        <section class="card-colecao invertido">
+            <div class="card-texto">
+                <h2>Papelaria que Encanta</h2>
+                <p>Criações que inspiram, organizam e tornam cada registro ainda mais especial.</p>
+            </div>
+            <div class="card-imagem">
+                <img src="imagens/colecao-papelaria.jpeg" alt="Papelaria que Encanta">
+            </div>
+        </section>
+
+        <section class="card-colecao">
+            <div class="card-texto">
+                <h2>Presentes Afetivos</h2>
+                <p>Presentes que celebram sentimentos, eternizam momentos e fortalecem conexões.</p>
+            </div>
+            <div class="card-imagem">
+                <img src="imagens/colecao-afetivos.jpeg" alt="Presentes Afetivos">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Caixas & Regalos — Presentes com significado.</p>
+    </footer>
+</body>
+</html>
