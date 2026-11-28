@@ -39,69 +39,90 @@
             line-height: 1.6;
         }
 
-        <!-- CABEÇALHO -->
+        /* BARRA SUPERIOR */
 
-        <div class="top-bar">
-            <a
-                href="https://www.instagram.com/caixaseregalos/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="instagram-top"
-                aria-label="Visitar Instagram Caixas & Regalos"
-            >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="3" width="18" height="18" rx="5"/>
-                    <circle cx="12" cy="12" r="4"/>
-                    <circle cx="17.5" cy="6.5" r="0.8"
-                        fill="currentColor"/>
-                </svg>
-                @caixaseregalos
-            </a>
-        </div>
-        
-        <header>
-        
-            <!-- LOGO -->
-            <div class="logo-container">
-                <a href="index.html" aria-label="Página inicial">
-                    <img
-                        src="caixaseregalos_logo.png"
-                        alt="Caixas & Regalos - Presentes com significado"
-                    >
-                </a>
-            </div>
-        
-            <!-- NAVEGAÇÃO PRINCIPAL -->
-            <nav class="main-nav" aria-label="Navegação principal">
-        
-                <ul>
-                    <li>
-                        <a href="index.html">Catálogo</a>
-                    </li>
-        
-                    <li>
-                        <a href="sobre.html">Sobre a Marca</a>
-                    </li>
-        
-                    <li>
-                        <a href="colecoes.html">Coleções</a>
-                    </li>
-        
-                    <li>
-                        <a href="caixas-especiais.html">Caixas Especiais</a>
-                    </li>
-        
-                    <li>
-                        <a href="como-personalizamos.html">
-                            Como Personalizamos
-                        </a>
-                    </li>
-                </ul>
-        
-            </nav>
-        
-        </header>
-        
+        .top-bar {
+            background-color: var(--brown-dark);
+            min-height: 38px;
+            padding: 0.45rem 2rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .instagram-top {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .instagram-top:hover {
+            color: var(--gold-light);
+        }
+
+        .instagram-top svg {
+            width: 17px;
+            height: 17px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+        }
+
+        /* CABEÇALHO */
+
+        header {
+            background-color: var(--bg-cream);
+            text-align: center;
+            padding: 1rem 1rem 20px;
+            border-bottom: 1px solid rgba(197, 137, 64, 0.25);
+        }
+
+        .logo-container {
+            width: 280px;
+            max-width: 85%;
+            margin: 0 auto;
+        }
+
+        .logo-container img {
+            width: 100%;
+            max-height: 190px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* MENU */
+
+        .main-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.8rem;
+            margin-top: 1.3rem;
+        }
+
+        .main-nav a {
+            color: var(--brown-dark);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            padding: 0.4rem 0;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .main-nav a:hover,
+        .main-nav a.ativo {
+            color: var(--gold-accent);
+            border-bottom-color: var(--gold-accent);
+        }
+
+
         /* FAIXA DE APRESENTAÇÃO DA GALERIA */
         
         .collection-heading {
@@ -588,56 +609,39 @@
 
 <body>
 
-    <!-- CABEÇALHO -->
-
     <!-- BARRA SUPERIOR -->
-
     <div class="top-bar">
-    
-        <a
-            href="https://www.instagram.com/caixaseregalos/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="instagram-top"
-            aria-label="Visitar Instagram Caixas & Regalos"
-        >
-    
+        <a href="https://www.instagram.com/caixaseregalos/"
+           target="_blank" rel="noopener noreferrer" class="instagram-top"
+           aria-label="Visitar Instagram Caixas & Regalos">
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="3" y="3" width="18" height="18" rx="5"/>
                 <circle cx="12" cy="12" r="4"/>
                 <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/>
             </svg>
-    
             @caixaseregalos
-    
         </a>
-    
     </div>
-    
+
     <!-- CABEÇALHO PRINCIPAL -->
-    
     <header>
-    
         <div class="logo-container">
-    
-            <img
-                src="caixaseregalos_logo.png"
-                alt="Caixas & Regalos - Presentes com significado"
-            >
-            <nav>
-                <ul>
-                    <li><a href="index.html">Catálogo</a></li>
-                    <li><a href="sobre.html">Sobre a Marca</a></li>
-                    <li><a href="colecoes.html">Coleções</a></li>
-                    <li><a href="caixas-especiais.html">Caixas Especiais</a></li>
-                    <li><a href="como-personalizamos.html" class="ativo">Como Personalizamos</a></li>
-                </ul>
-            </nav>
-    
+            <a href="index.html" aria-label="Página inicial">
+                <img src="caixaseregalos_logo.png"
+                     alt="Caixas & Regalos - Presentes com significado">
+            </a>
         </div>
-    
+        <nav class="main-nav" aria-label="Navegação principal">
+            <ul>
+                <li><a href="index.html" class="ativo" aria-current="page">Catálogo</a></li>
+                <li><a href="sobre.html">Sobre a Marca</a></li>
+                <li><a href="colecoes.html">Coleções</a></li>
+                <li><a href="caixas-especiais.html">Caixas Especiais</a></li>
+                <li><a href="como-personalizamos.html">Como Personalizamos</a></li>
+            </ul>
+        </nav>
     </header>
-    
+
     <!-- FAIXA DA COLEÇÃO -->
     
     <div class="collection-heading">
@@ -1781,41 +1785,17 @@
 
         renderGallery();
 
-    </script>
-
-    // =====================================================
-    // NAVEGAÇÃO - IDENTIFICAÇÃO DA PÁGINA ATUAL
-    // =====================================================
-    
-    document.addEventListener("DOMContentLoaded", () => {
-    
-        const currentPage = window.location.pathname
-            .split("/")
-            .pop()
-            .toLowerCase();
-    
-        const links = document.querySelectorAll(".main-nav a");
-    
-        links.forEach(link => {
-    
-            const linkPage = link.getAttribute("href")
-                .split("/")
-                .pop()
-                .toLowerCase();
-    
+        // Identifica automaticamente a página atual no menu.
+        const currentPage = window.location.pathname.split("/").pop().toLowerCase();
+        document.querySelectorAll(".main-nav a").forEach(link => {
+            const linkPage = link.getAttribute("href").split("/").pop().toLowerCase();
             const isCurrentPage = linkPage === currentPage;
-    
             link.classList.toggle("ativo", isCurrentPage);
-    
-            if (isCurrentPage) {
-                link.setAttribute("aria-current", "page");
-            } else {
-                link.removeAttribute("aria-current");
-            }
-    
+            if (isCurrentPage) link.setAttribute("aria-current", "page");
+            else link.removeAttribute("aria-current");
         });
-    
-    });
+
+    </script>
 
 </body>
 </html>
