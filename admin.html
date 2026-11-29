@@ -103,6 +103,28 @@
       <div class="form-grid">
         <div class="field"><label for="codigo">Código comercial *</label><input id="codigo" required maxlength="80"></div>
         <div class="field"><label for="id">ID da imagem *</label><input id="id" required maxlength="80"><small>Produtos com o mesmo ID podem compartilhar a mesma imagem. Não altere sem necessidade.</small></div>
+        <section class="image-preview field-wide" aria-live="polite">
+          <div class="image-preview-frame">
+            <img
+              id="imagePreviewImg"
+              alt="Pré-visualização da imagem do produto"
+              hidden
+            >
+        
+            <div id="imagePreviewEmpty" class="image-preview-empty">
+              <span class="image-preview-symbol" aria-hidden="true">▧</span>
+              <span>Informe o ID para visualizar a imagem</span>
+            </div>
+          </div>
+        
+          <div class="image-preview-copy">
+            <strong>Imagem vinculada ao produto</strong>
+            <span id="imagePreviewStatus">
+              A imagem será localizada automaticamente na pasta imagens.
+            </span>
+            <small>Padrão esperado: <code>imagens/ID.jpeg</code></small>
+          </div>
+        </section>
         <div class="field field-wide"><label for="titulo">Título *</label><input id="titulo" required maxlength="200"></div>
         <div class="field"><label for="categoria">Categoria</label><input id="categoria" maxlength="120"></div>
         <div class="field"><label for="preco">Preço (R$) *</label><input id="preco" type="number" min="0" step="0.01" required></div>
