@@ -1,1 +1,96 @@
-
+[
+  {
+    "id": "P_0001",
+    "codigo": "017",
+    "titulo": "Copo Cuia Térmico",
+    "tipoMedida": "Capacidade",
+    "medida": "360 ml",
+    "personalizacao": "Personalização por UV DTF ou Laser.",
+    "preco": 59.9,
+    "categoria": "Personalizados Essenciais",
+    "ordem": 17,
+    "visivel": true
+  },
+  {
+    "id": "P_0002",
+    "codigo": "012",
+    "titulo": "Caneca Mágica com Colher",
+    "tipoMedida": "Capacidade",
+    "medida": "325 ml",
+    "personalizacao": "Personalização por sublimação.",
+    "preco": 74.9,
+    "categoria": "Personalizados Essenciais",
+    "ordem": 12,
+    "visivel": true
+  },
+  {
+    "id": "P_0003",
+    "codigo": "003",
+    "titulo": "Caneca Cerâmica Média",
+    "tipoMedida": "Capacidade",
+    "medida": "180 ml",
+    "personalizacao": "Personalização por sublimação.",
+    "preco": 44.9,
+    "categoria": "Personalizados Essenciais",
+    "ordem": 3,
+    "visivel": true
+  },
+  {
+    "id": "P_0004",
+    "codigo": "018",
+    "titulo": "Copo Térmico",
+    "tipoMedida": "Capacidade",
+    "medida": "475 ml",
+    "personalizacao": "Personalização por UV DTF ou Laser.",
+    "preco": 59.9,
+    "categoria": "Personalizados Essenciais",
+    "ordem": 18,
+    "visivel": true
+  },
+  {
+    "id": "P_0005",
+    "codigo": "021",
+    "titulo": "Garrafa Térmica com Tampa Copo",
+    "tipoMedida": "Capacidade",
+    "medida": "300 ml",
+    "personalizacao": "Personalização por sublimação.",
+    "preco": 109.9,
+    "categoria": "Personalizados Essenciais",
+    "ordem": 21,
+    "visivel": true
+  },
+  {
+    "id": "P_0006",
+    "codigo": "019",
+    "titulo": "Garrafa Térmica com Alça e Canudo",
+    "tipoMedida": "Capacidade",
+    "medida": "1200 ml",
+    "personalizacao": "Personalização por UV DTF ou Laser.",
+    "preco": 109.9,
+    "categoria": "Personalizados Essenciais",
+    "ordem": 19,
+    "visivel": true
+  },
+  {
+    "id": "P_0007",
+    "codigo": "002",
+    "titulo": "Caneca Cerâmica com Colher",
+    "tipoMedida": "Capacidade",
+    "medida": "325 ml",
+    "personalizacao": "Personalização por sublimação.",
+    "preco": 69.9,
+    "categoria": "Personalizados Essenciais",
+    "ordem": 2,
+    "visivel": true
+  },
+  {
+    "id": "P_0008",
+    "codigo": "022",
+    "titulo": "Squeeze de Alumínio",
+    "tipoMedida": "Capacidade",
+    "medida": "600 ml",
+    "personalizacao": "Personalização por sublimação.",
+    "preco": 69.9,
+    "categoria": "Personalizados Essenciais",
+    "ordem": 22,
+    "visivel": true
