@@ -229,3 +229,19 @@ td.product-title { min-width:220px; max-width:340px; font-weight:650; }
   line-height: 1.4;
   color: var(--muted);
 }
+/* Botão de exclusão de imagem */
+
+.image-upload-controls .danger-button {
+  background: #b42318;
+  color: #fff;
+}
+
+.image-upload-controls .danger-button:hover {
+  background: #8f1d14;
+}
+
+#imageDeleteMessage {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
