@@ -119,10 +119,27 @@
         
           <div class="image-preview-copy">
             <strong>Imagem vinculada ao produto</strong>
+        
             <span id="imagePreviewStatus">
               A imagem será localizada automaticamente na pasta imagens.
             </span>
+        
             <small>Padrão esperado: <code>imagens/ID.jpeg</code></small>
+        
+            <div class="image-upload-controls">
+              <label for="imageFile">Selecionar nova imagem (JPEG)</label>
+              <input
+                type="file"
+                id="imageFile"
+                accept=".jpg,.jpeg,image/jpeg"
+              >
+        
+              <button type="button" id="uploadImageButton">
+                Enviar imagem ao GitHub
+              </button>
+        
+              <small id="imageUploadMessage" aria-live="polite"></small>
+            </div>
           </div>
         </section>
         <div class="field field-wide"><label for="titulo">Título *</label><input id="titulo" required maxlength="200"></div>
