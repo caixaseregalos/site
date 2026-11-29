@@ -148,6 +148,43 @@ function formatPrice(value) {
   return number.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
+
+function updateImagePreview() {
+  const id = $("id").value.trim();
+  const image = $("imagePreviewImg");
+  const empty = $("imagePreviewEmpty");
+  const status = $("imagePreviewStatus");
+
+  image.hidden = true;
+  image.removeAttribute("src");
+
+  if (!id) {
+    empty.hidden = false;
+    status.textContent =
+      "Informe o ID do produto para procurar a imagem correspondente.";
+    return;
+  }
+
+  empty.hidden = false;
+  status.textContent = `Procurando imagens/${id}.jpeg ...`;
+
+  image.onload = () => {
+    image.hidden = false;
+    empty.hidden = true;
+    status.textContent =
+      "Imagem encontrada. Esta é a fotografia vinculada a este ID.";
+  };
+
+  image.onerror = () => {
+    image.hidden = true;
+    empty.hidden = false;
+    status.textContent =
+      `Imagem não encontrada em imagens/${id}.jpeg. Confira o ID e o nome do arquivo.`;
+  };
+
+  image.src = `imagens/${encodeURIComponent(id)}.jpeg`;
+}
+
 function openNew() {
   editingOriginalCode = null;
   $("productForm").reset();
