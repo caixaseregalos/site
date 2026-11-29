@@ -181,3 +181,51 @@ td.product-title { min-width:220px; max-width:340px; font-weight:650; }
     height: 170px;
   }
 }
+
+/* Controles de envio de imagens */
+
+.image-upload-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  width: 100%;
+}
+
+.image-upload-controls label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.image-upload-controls input[type="file"] {
+  width: 100%;
+  max-width: 320px;
+  font-size: 12px;
+}
+
+.image-upload-controls button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--accent-dark);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.image-upload-controls button:hover {
+  opacity: 0.9;
+}
+
+.image-upload-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#imageUploadMessage {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted);
+}
