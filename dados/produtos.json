@@ -850,17 +850,5 @@
     "categoria": "Presentes Afetivos",
     "ordem": 11,
     "visivel": true
-  },
-  {
-    "id": "P_TESTE_ADMIN",
-    "codigo": "TESTE-001",
-    "titulo": "Produto de Teste Administrativo",
-    "tipoMedida": "Tamanho",
-    "medida": "Unidade",
-    "personalizacao": "Teste de cadastro",
-    "preco": 1,
-    "categoria": "Teste",
-    "ordem": 999,
-    "visivel": false
   }
 ]
