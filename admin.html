@@ -1,1 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administração | Caixas & Regalos</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">CAIXAS & REGALOS</div>
+      <h1>Painel administrativo</h1>
+    </div>
+    <div class="top-actions">
+      <span id="connectionStatus" class="status status-muted">Não conectado</span>
+      <button id="logoutButton" class="button button-quiet hidden" type="button">Sair</button>
+    </div>
+  </header>
 
+  <main class="page">
+    <section id="loginPanel" class="login-card">
+      <h2>Acesso administrativo</h2>
+      <p>Entre com a senha administrativa configurada no Cloudflare.</p>
+      <form id="loginForm">
+        <label for="passwordInput">Senha</label>
+        <input id="passwordInput" type="password" autocomplete="current-password" required>
+        <button class="button button-primary button-full" type="submit">Entrar</button>
+        <p id="loginMessage" class="message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="adminPanel" class="hidden">
+      <div class="stats-grid">
+        <article class="stat-card"><span>Total de produtos</span><strong id="totalCount">0</strong></article>
+        <article class="stat-card"><span>Visíveis na loja</span><strong id="visibleCount">0</strong></article>
+        <article class="stat-card"><span>Ocultos</span><strong id="hiddenCount">0</strong></article>
+      </div>
+
+      <section class="toolbar panel-card">
+        <div class="toolbar-copy">
+          <h2>Catálogo de produtos</h2>
+          <p>As alterações só chegam à loja depois de salvar no GitHub.</p>
+        </div>
+        <button id="newProductButton" class="button button-primary" type="button">+ Novo produto</button>
+      </section>
+
+      <section class="filters panel-card">
+        <div class="field search-field">
+          <label for="searchInput">Pesquisar</label>
+          <input id="searchInput" type="search" placeholder="Código, título ou categoria">
+        </div>
+        <div class="field">
+          <label for="visibilityFilter">Visibilidade</label>
+          <select id="visibilityFilter">
+            <option value="all">Todos</option>
+            <option value="visible">Visíveis</option>
+            <option value="hidden">Ocultos</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="categoryFilter">Categoria</label>
+          <select id="categoryFilter"><option value="all">Todas</option></select>
+        </div>
+        <button id="reloadButton" class="button button-secondary" type="button">Atualizar lista</button>
+      </section>
+
+      <div id="pageMessage" class="message page-message" role="status"></div>
+
+      <section class="panel-card table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ordem</th>
+                <th>Código</th>
+                <th>Produto</th>
+                <th>Categoria</th>
+                <th>Medida</th>
+                <th>Preço</th>
+                <th>Visibilidade</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody">
+              <tr><td colspan="8" class="empty-state">Carregando catálogo...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer"><span id="resultCount">0 produtos</span></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="productDialog" class="product-dialog">
+    <form id="productForm" method="dialog">
+      <div class="dialog-header">
+        <div><span class="eyebrow">CATÁLOGO</span><h2 id="dialogTitle">Novo produto</h2></div>
+        <button id="closeDialogButton" class="icon-button" type="button" aria-label="Fechar">×</button>
+      </div>
+      <input id="originalCode" type="hidden">
+      <div class="form-grid">
+        <div class="field"><label for="codigo">Código comercial *</label><input id="codigo" required maxlength="80"></div>
+        <div class="field"><label for="id">ID da imagem *</label><input id="id" required maxlength="80"><small>Produtos com o mesmo ID podem compartilhar a mesma imagem. Não altere sem necessidade.</small></div>
+        <div class="field field-wide"><label for="titulo">Título *</label><input id="titulo" required maxlength="200"></div>
+        <div class="field"><label for="categoria">Categoria</label><input id="categoria" maxlength="120"></div>
+        <div class="field"><label for="preco">Preço (R$) *</label><input id="preco" type="number" min="0" step="0.01" required></div>
+        <div class="field"><label for="tipoMedida">Tipo de medida</label><input id="tipoMedida" maxlength="80" placeholder="Ex.: Tamanho"></div>
+        <div class="field"><label for="medida">Medida</label><input id="medida" maxlength="80" placeholder="Ex.: 30cm"></div>
+        <div class="field"><label for="personalizacao">Personalização</label><input id="personalizacao" maxlength="200"></div>
+        <div class="field"><label for="ordem">Ordem de exibição</label><input id="ordem" type="number" step="1"></div>
+        <label class="checkbox-field field-wide"><input id="visivel" type="checkbox"><span>Produto visível na loja</span></label>
+      </div>
+      <div class="dialog-footer">
+        <button id="cancelDialogButton" class="button button-secondary" type="button">Cancelar</button>
+        <button class="button button-primary" type="submit">Salvar produto</button>
+      </div>
+      <p id="formMessage" class="message" role="status"></p>
+    </form>
+  </dialog>
+
+  <dialog id="confirmDialog" class="confirm-dialog">
+    <form method="dialog">
+      <h2>Excluir produto?</h2>
+      <p id="confirmText">Esta ação removerá o produto do catálogo.</p>
+      <div class="dialog-footer">
+        <button class="button button-secondary" value="cancel">Cancelar</button>
+        <button id="confirmDeleteButton" class="button button-danger" value="confirm">Excluir</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="admin.js"></script>
+</body>
+</html>
