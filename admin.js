@@ -37,6 +37,99 @@ async function apiRequest(path, options = {}) {
   return data;
 }
 
+async function uploadImage() {
+  const id = $("id").value.trim();
+  const file = $("imageFile").files[0];
+  const message = $("imageUploadMessage");
+  const button = $("uploadImageButton");
+
+  try {
+    if (!id) {
+      throw new Error("Informe o ID da imagem.");
+    }
+
+    if (!/^[a-zA-Z0-9_-]{1,80}$/.test(id)) {
+      throw new Error("O ID contém caracteres inválidos.");
+    }
+
+    if (!file) {
+      throw new Error("Selecione uma imagem JPEG.");
+    }
+
+    if (file.type !== "image/jpeg") {
+      throw new Error("Selecione uma imagem no formato JPEG.");
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      throw new Error("A imagem deve ter no máximo 5 MB.");
+    }
+
+    button.disabled = true;
+    message.textContent = "Preparando imagem...";
+
+    const imageBase64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        const result = String(reader.result);
+        resolve(result.split(",")[1]);
+      };
+
+      reader.onerror = () => {
+        reject(new Error("Não foi possível ler a imagem."));
+      };
+
+      reader.readAsDataURL(file);
+    });
+
+    message.textContent = "Enviando imagem ao GitHub...";
+
+    const result = await apiRequest("/admin/imagem", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        id,
+        imagem: imageBase64,
+        tipo: "image/jpeg"
+      })
+    });
+
+    message.textContent = result.mensagem;
+
+    $("imageFile").value = "";
+
+    const image = $("imagePreviewImg");
+    const empty = $("imagePreviewEmpty");
+    const status = $("imagePreviewStatus");
+
+    image.hidden = true;
+    empty.hidden = false;
+
+    status.textContent = "Atualizando pré-visualização...";
+
+    image.onload = () => {
+      image.hidden = false;
+      empty.hidden = true;
+      status.textContent = "Imagem enviada e vinculada ao produto com sucesso.";
+    };
+
+    image.onerror = () => {
+      image.hidden = true;
+      empty.hidden = false;
+      status.textContent = "Imagem enviada. Atualize a página para conferir a fotografia.";
+    };
+
+    image.src = `imagens/${encodeURIComponent(id)}.jpeg?v=${Date.now()}`;
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
 async function loadProducts() {
   setMessage($("pageMessage"), "Atualizando catálogo...");
   try {
@@ -363,3 +456,4 @@ $("searchInput").addEventListener("input", renderProducts);
 $("visibilityFilter").addEventListener("change", renderProducts);
 $("categoryFilter").addEventListener("change", renderProducts);
 $("id").addEventListener("input", updateImagePreview);
+$("uploadImageButton").addEventListener("click", uploadImage);
