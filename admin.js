@@ -130,6 +130,61 @@ async function uploadImage() {
   }
 }
 
+
+async function deleteImage() {
+  const id = $("id").value.trim();
+  const message = $("imageDeleteMessage");
+  const button = $("deleteImageButton");
+
+  try {
+    if (!id) {
+      throw new Error("Informe o ID da imagem.");
+    }
+
+    if (!/^[a-zA-Z0-9_-]{1,80}$/.test(id)) {
+      throw new Error("O ID contém caracteres inválidos.");
+    }
+
+    const confirmed = confirm(
+      `Tem certeza de que deseja excluir a imagem vinculada ao ID ${id}?\n\nEssa operação não poderá ser desfeita pelo painel.`
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    button.disabled = true;
+    message.textContent = "Excluindo imagem do GitHub...";
+
+    const result = await apiRequest("/admin/imagem", {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ id })
+    });
+
+    message.textContent = result.mensagem;
+
+    const image = $("imagePreviewImg");
+    const empty = $("imagePreviewEmpty");
+    const status = $("imagePreviewStatus");
+
+    image.onload = null;
+    image.onerror = null;
+    image.removeAttribute("src");
+    image.hidden = true;
+
+    empty.hidden = false;
+    status.textContent = "Nenhuma imagem cadastrada para este ID.";
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
 async function loadProducts() {
   setMessage($("pageMessage"), "Atualizando catálogo...");
   try {
@@ -457,3 +512,4 @@ $("visibilityFilter").addEventListener("change", renderProducts);
 $("categoryFilter").addEventListener("change", renderProducts);
 $("id").addEventListener("input", updateImagePreview);
 $("uploadImageButton").addEventListener("click", uploadImage);
+$("deleteImageButton").addEventListener("click", deleteImage);
