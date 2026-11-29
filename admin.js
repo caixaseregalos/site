@@ -185,6 +185,7 @@ function updateImagePreview() {
   image.src = `imagens/${encodeURIComponent(id)}.jpeg`;
 }
 
+
 function openNew() {
   editingOriginalCode = null;
   $("productForm").reset();
@@ -193,12 +194,17 @@ function openNew() {
   $("visivel").checked = true;
   $("ordem").value = String(products.length + 1);
   setMessage($("formMessage"));
+
+  updateImagePreview();
+
   productDialog.showModal();
 }
+
 
 function openEdit(code) {
   const p = products.find(item => String(item.codigo) === String(code));
   if (!p) return;
+
   editingOriginalCode = p.codigo;
   $("productForm").reset();
   $("originalCode").value = p.codigo ?? "";
@@ -214,6 +220,9 @@ function openEdit(code) {
   $("visivel").checked = p.visivel === true;
   $("dialogTitle").textContent = `Editar ${p.codigo}`;
   setMessage($("formMessage"));
+
+  updateImagePreview();
+
   productDialog.showModal();
 }
 
@@ -353,3 +362,4 @@ $("reloadButton").addEventListener("click", loadProducts);
 $("searchInput").addEventListener("input", renderProducts);
 $("visibilityFilter").addEventListener("change", renderProducts);
 $("categoryFilter").addEventListener("change", renderProducts);
+$("id").addEventListener("input", updateImagePreview);
