@@ -958,5 +958,17 @@
     "categoria": "Presentes Afetivos",
     "ordem": 20,
     "visivel": true
+  },
+  {
+    "id": "P_0074",
+    "codigo": "077",
+    "titulo": "Almofadas Naninhas Minhas Emoções",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Expressões faciais intercambiáveis e cores personalizáveis",
+    "preco": 89.9,
+    "categoria": "Presentes Afetivos",
+    "ordem": 21,
+    "visivel": true
   }
 ]
