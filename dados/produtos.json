@@ -850,5 +850,17 @@
     "categoria": "Presentes Afetivos",
     "ordem": 11,
     "visivel": true
+  },
+  {
+    "id": "P_0065",
+    "codigo": "068",
+    "titulo": "Pelúcia Ursa Diva",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 99.9,
+    "categoria": "Presentes Afetivos",
+    "ordem": 12,
+    "visivel": true
   }
 ]
