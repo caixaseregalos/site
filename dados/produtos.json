@@ -874,5 +874,17 @@
     "categoria": "Presentes Afetivos",
     "ordem": 13,
     "visivel": true
+  },
+  {
+    "id": "P_0067",
+    "codigo": "070",
+    "titulo": "Pelúcia Gatinha Mimosa",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 79.9,
+    "categoria": "Presentes Afetivos",
+    "ordem": 14,
+    "visivel": true
   }
 ]
