@@ -898,5 +898,17 @@
     "categoria": "Presentes Afetivos",
     "ordem": 15,
     "visivel": true
+  },
+  {
+    "id": "P_0069",
+    "codigo": "072",
+    "titulo": "Pelúcia Bobbie Goods",
+    "tipoMedida": "Tamanho",
+    "medida": "40cm",
+    "personalizacao": "",
+    "preco": 109.9,
+    "categoria": "Presentes Afetivos",
+    "ordem": 16,
+    "visivel": true
   }
 ]
