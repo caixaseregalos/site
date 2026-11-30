@@ -862,5 +862,17 @@
     "categoria": "Presentes Afetivos",
     "ordem": 12,
     "visivel": true
+  },
+  {
+    "id": "P_0066",
+    "codigo": "069",
+    "titulo": "Pelúcia Foca",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 79.9,
+    "categoria": "Presentes Afetivos",
+    "ordem": 13,
+    "visivel": true
   }
 ]
