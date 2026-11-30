@@ -970,5 +970,17 @@
     "categoria": "Presentes Afetivos",
     "ordem": 21,
     "visivel": true
+  },
+  {
+    "id": "P_0075",
+    "codigo": "078",
+    "titulo": "Bonecas Naninhas Gueixas",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 59.9,
+    "categoria": "Presentes Afetivos",
+    "ordem": 22,
+    "visivel": true
   }
 ]
