@@ -934,5 +934,17 @@
     "categoria": "Presentes Afetivos",
     "ordem": 18,
     "visivel": true
+  },
+  {
+    "id": "P_0072",
+    "codigo": "075",
+    "titulo": "Bonecas Naninhas Flor",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 69.9,
+    "categoria": "Presentes Afetivos",
+    "ordem": 19,
+    "visivel": true
   }
 ]
