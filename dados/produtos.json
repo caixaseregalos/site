@@ -982,5 +982,17 @@
     "categoria": "Presentes Afetivos",
     "ordem": 22,
     "visivel": true
+  },
+  {
+    "id": "P_0076",
+    "codigo": "079",
+    "titulo": "Almofada de Contorno Formando",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 69.9,
+    "categoria": "Presentes Afetivos",
+    "ordem": 23,
+    "visivel": true
   }
 ]
