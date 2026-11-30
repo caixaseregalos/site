@@ -886,5 +886,17 @@
     "categoria": "Presentes Afetivos",
     "ordem": 14,
     "visivel": true
+  },
+  {
+    "id": "P_0068",
+    "codigo": "071",
+    "titulo": "Pelúcia Dragão",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 99.9,
+    "categoria": "Presentes Afetivos",
+    "ordem": 15,
+    "visivel": true
   }
 ]
