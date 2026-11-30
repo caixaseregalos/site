@@ -994,5 +994,17 @@
     "categoria": "Presentes Afetivos",
     "ordem": 23,
     "visivel": true
+  },
+  {
+    "id": "P_0077",
+    "codigo": "080",
+    "titulo": "Almofad de Contorno Formanda",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 69.88,
+    "categoria": "Presentes Afetivos",
+    "ordem": 24,
+    "visivel": true
   }
 ]
