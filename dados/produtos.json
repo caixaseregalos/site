@@ -946,5 +946,17 @@
     "categoria": "Presentes Afetivos",
     "ordem": 19,
     "visivel": true
+  },
+  {
+    "id": "P_0073",
+    "codigo": "076",
+    "titulo": "Almofadas Naninhas Emojis",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 59.9,
+    "categoria": "Presentes Afetivos",
+    "ordem": 20,
+    "visivel": true
   }
 ]
