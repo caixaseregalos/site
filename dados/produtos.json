@@ -910,5 +910,17 @@
     "categoria": "Presentes Afetivos",
     "ordem": 16,
     "visivel": true
+  },
+  {
+    "id": "P_0070",
+    "codigo": "073",
+    "titulo": "Bonecas Naninhas",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 59.9,
+    "categoria": "Presentes Afetivos",
+    "ordem": 17,
+    "visivel": true
   }
 ]
