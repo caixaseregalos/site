@@ -1150,5 +1150,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 12,
     "visivel": true
+  },
+  {
+    "id": "P_0090",
+    "codigo": "093",
+    "titulo": "Papai Noel Encanto",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 129.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 13,
+    "visivel": true
   }
 ]
