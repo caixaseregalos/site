@@ -1078,5 +1078,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 6,
     "visivel": true
+  },
+  {
+    "id": "P_0084",
+    "codigo": "087",
+    "titulo": "Pelúcia Biscoito de Natal - Ginger",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 119.85,
+    "categoria": "Encantos de Natal",
+    "ordem": 7,
+    "visivel": true
   }
 ]
