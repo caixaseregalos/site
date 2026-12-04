@@ -1114,5 +1114,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 9,
     "visivel": true
+  },
+  {
+    "id": "P_0087",
+    "codigo": "090",
+    "titulo": "Pinguim Natalício",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 119.88,
+    "categoria": "Encantos de Natal",
+    "ordem": 10,
+    "visivel": true
   }
 ]
