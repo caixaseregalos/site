@@ -1234,5 +1234,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 20,
     "visivel": true
+  },
+  {
+    "id": "P_0098",
+    "codigo": "101",
+    "titulo": "Gato na Bota de Natal",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 129.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 21,
+    "visivel": true
   }
 ]
