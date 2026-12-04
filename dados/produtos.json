@@ -1225,18 +1225,6 @@
   },
   {
     "id": "P_0097",
-    "codigo": "103",
-    "titulo": "Boneco de Neve Encanto",
-    "tipoMedida": "Tamanhos",
-    "medida": "Variados",
-    "personalizacao": "Cores Personalizáveis",
-    "preco": 149.9,
-    "categoria": "Encantos de Natal",
-    "ordem": 20,
-    "visivel": true
-  },
-  {
-    "id": "P_0097",
     "codigo": "100",
     "titulo": "Boneco de Neve Encanto",
     "tipoMedida": "Tamanhos",
