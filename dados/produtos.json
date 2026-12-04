@@ -444,18 +444,6 @@
     "visivel": true
   },
   {
-    "id": "P_0031",
-    "codigo": "102",
-    "titulo": "Boné",
-    "tipoMedida": "Tamanho",
-    "medida": "Padrão",
-    "personalizacao": "Personalização por UV DTF ou Laser.",
-    "preco": 59.9,
-    "categoria": "Presentes Personalizados",
-    "ordem": 2,
-    "visivel": false
-  },
-  {
     "id": "P_0032",
     "codigo": "004",
     "titulo": "Caneca Cerâmica Mini",
