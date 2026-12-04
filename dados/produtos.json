@@ -1258,5 +1258,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 23,
     "visivel": true
+  },
+  {
+    "id": "P_0101",
+    "codigo": "104",
+    "titulo": "Porta-panetone Natalino",
+    "tipoMedida": "Tamanhos",
+    "medida": "P e G",
+    "personalizacao": "Panetone não incluso. Disponível sob consulta",
+    "preco": 29.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 24,
+    "visivel": true
   }
 ]
