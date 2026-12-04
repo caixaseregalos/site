@@ -1066,5 +1066,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 5,
     "visivel": true
+  },
+  {
+    "id": "P_0083",
+    "codigo": "086",
+    "titulo": "Mini Encantos Papai Noel e Rena",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 69.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 6,
+    "visivel": true
   }
 ]
