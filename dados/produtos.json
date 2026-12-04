@@ -1090,5 +1090,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 7,
     "visivel": true
+  },
+  {
+    "id": "P_0085",
+    "codigo": "088",
+    "titulo": "Casal de Esquilos Natalinos",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 119.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 8,
+    "visivel": true
   }
 ]
