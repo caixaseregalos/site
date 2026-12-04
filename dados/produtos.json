@@ -1246,5 +1246,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 22,
     "visivel": true
+  },
+  {
+    "id": "P_0100",
+    "codigo": "103",
+    "titulo": "Saquinho de Surpresa Natalina",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 24.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 23,
+    "visivel": true
   }
 ]
