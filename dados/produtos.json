@@ -1102,5 +1102,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 8,
     "visivel": true
+  },
+  {
+    "id": "P_0086",
+    "codigo": "089",
+    "titulo": "Casal de Ratinhos Natalinos",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 119.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 9,
+    "visivel": true
   }
 ]
