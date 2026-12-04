@@ -1198,5 +1198,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 15,
     "visivel": true
+  },
+  {
+    "id": "P_0094",
+    "codigo": "097",
+    "titulo": "Cão Presente",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 129.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 21,
+    "visivel": true
   }
 ]
