@@ -420,18 +420,6 @@
     "visivel": true
   },
   {
-    "id": "P_0028",
-    "codigo": "100",
-    "titulo": "Chaveiro com Abridor de Garrafa",
-    "tipoMedida": "Tamanho",
-    "medida": "Padrão",
-    "personalizacao": "Personalização por UV DTF ou Laser.",
-    "preco": 59.9,
-    "categoria": "Presentes Personalizados",
-    "ordem": 1,
-    "visivel": false
-  },
-  {
     "id": "P_0029",
     "codigo": "043",
     "titulo": "Caderno Fichário Couro Sintético",
