@@ -1006,5 +1006,17 @@
     "categoria": "Presentes Afetivos",
     "ordem": 24,
     "visivel": true
+  },
+  {
+    "id": "P_0078",
+    "codigo": "081",
+    "titulo": "Família Urso Natalino",
+    "tipoMedida": "Tamanhos",
+    "medida": "M e G",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 149.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 1,
+    "visivel": true
   }
 ]
