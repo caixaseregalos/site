@@ -1126,5 +1126,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 10,
     "visivel": true
+  },
+  {
+    "id": "P_0088",
+    "codigo": "091",
+    "titulo": "Papai Noel Clássico",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 149.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 11,
+    "visivel": true
   }
 ]
