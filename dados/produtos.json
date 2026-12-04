@@ -1162,5 +1162,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 13,
     "visivel": true
+  },
+  {
+    "id": "P_0091",
+    "codigo": "094",
+    "titulo": "Papai Noel Descolado",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 129.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 18,
+    "visivel": true
   }
 ]
