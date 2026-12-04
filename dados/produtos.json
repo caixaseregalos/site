@@ -1174,5 +1174,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 18,
     "visivel": true
+  },
+  {
+    "id": "P_0092",
+    "codigo": "095",
+    "titulo": "Urso Noel Fabrício",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis - Acompanha 1 miniurso",
+    "preco": 149.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 19,
+    "visivel": true
   }
 ]
