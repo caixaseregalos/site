@@ -1210,5 +1210,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 17,
     "visivel": true
+  },
+  {
+    "id": "P_0095",
+    "codigo": "098",
+    "titulo": "Casal de Ursos Noel",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 149.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 18,
+    "visivel": true
   }
 ]
