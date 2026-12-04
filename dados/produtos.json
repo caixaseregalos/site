@@ -1018,5 +1018,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 1,
     "visivel": true
+  },
+  {
+    "id": "P_0079",
+    "codigo": "082",
+    "titulo": "Mini Boneco de Neve Encanto",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 69.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 2,
+    "visivel": true
   }
 ]
