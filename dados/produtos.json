@@ -1186,5 +1186,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 15,
     "visivel": true
+  },
+  {
+    "id": "P_0093",
+    "codigo": "096",
+    "titulo": "Ursa Mamãe Noel",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 169.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 15,
+    "visivel": true
   }
 ]
