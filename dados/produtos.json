@@ -1138,5 +1138,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 11,
     "visivel": true
+  },
+  {
+    "id": "P_0089",
+    "codigo": "092",
+    "titulo": "Mamãe Noel Clássica",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 149.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 12,
+    "visivel": true
   }
 ]
