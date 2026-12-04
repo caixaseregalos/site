@@ -1246,5 +1246,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 21,
     "visivel": true
+  },
+  {
+    "id": "P_0099",
+    "codigo": "103",
+    "titulo": "Papai Noel Relax",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 119.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 22,
+    "visivel": true
   }
 ]
