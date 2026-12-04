@@ -409,15 +409,15 @@
   },
   {
     "id": "P_0027",
-    "codigo": "099",
-    "titulo": "Mini Urso Polar",
+    "codigo": "105",
+    "titulo": "Urso Polar Baby",
     "tipoMedida": "Tamanho",
-    "medida": "Pequeno",
-    "personalizacao": "Personalização por UV DTF ou Laser.",
+    "medida": "P",
+    "personalizacao": "Cores Personalizáveis",
     "preco": 59.9,
     "categoria": "Encantos de Natal",
-    "ordem": 2,
-    "visivel": false
+    "ordem": 15,
+    "visivel": true
   },
   {
     "id": "P_0028",
