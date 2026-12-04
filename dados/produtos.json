@@ -1030,5 +1030,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 2,
     "visivel": true
+  },
+  {
+    "id": "P_0080",
+    "codigo": "083",
+    "titulo": "Mini Biscoito de Natal - Ginger",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 69.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 3,
+    "visivel": true
   }
 ]
