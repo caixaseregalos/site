@@ -1222,5 +1222,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 18,
     "visivel": true
+  },
+  {
+    "id": "P_0096",
+    "codigo": "099",
+    "titulo": "Casal de Bonecos de Neve  de Cortina",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 119.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 23,
+    "visivel": true
   }
 ]
