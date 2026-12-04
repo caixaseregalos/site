@@ -1054,5 +1054,17 @@
     "categoria": "Encantos de Natal",
     "ordem": 4,
     "visivel": true
+  },
+  {
+    "id": "P_0082",
+    "codigo": "085",
+    "titulo": "Mini Ursos de Natal",
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 69.9,
+    "categoria": "Encantos de Natal",
+    "ordem": 5,
+    "visivel": true
   }
 ]
