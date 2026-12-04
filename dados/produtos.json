@@ -337,15 +337,15 @@
   },
   {
     "id": "P_0021",
-    "codigo": "093",
+    "codigo": "106",
     "titulo": "Urso Polar",
-    "tipoMedida": "Capacidade",
-    "medida": "Médio",
-    "personalizacao": "Personalização por UV DTF ou Laser.",
-    "preco": 59.9,
+    "tipoMedida": "Tamanhos",
+    "medida": "Variados",
+    "personalizacao": "Cores Personalizáveis",
+    "preco": 129.9,
     "categoria": "Encantos de Natal",
-    "ordem": 1,
-    "visivel": false
+    "ordem": 16,
+    "visivel": true
   },
   {
     "id": "P_0022",
